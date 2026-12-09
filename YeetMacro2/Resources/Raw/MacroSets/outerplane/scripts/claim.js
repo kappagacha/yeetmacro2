@@ -536,7 +536,7 @@ function claimGuildBuff() {
 				goToLobby();
 				break;
 			case 'lobby.level':
-				const receiveGuildBuffResult = macroService.PollPattern(patterns.lobby.receiveGuildBuff, { DoClick: true, PredicatePattern: patterns.lobby.receiveGuildBuff.message, TimeoutMs: 3_000 });
+				const receiveGuildBuffResult = macroService.FindPattern(patterns.lobby.receiveGuildBuff);
 				if (receiveGuildBuffResult.IsSuccess) {
 					macroService.PollPattern(patterns.lobby.receiveGuildBuff.message, { DoClick: true, PredicatePattern: patterns.lobby.level });
 
@@ -547,7 +547,7 @@ function claimGuildBuff() {
 					return;
 				}
 
-				const receiveGuildBuffAndAreaSweepResult = macroService.PollPattern(patterns.lobby.guildBuffPlusAreaSweep, { DoClick: true, PredicatePattern: patterns.general.tapEmptySpace, TimeoutMs: 3_000 });
+				const receiveGuildBuffAndAreaSweepResult = macroService.FindPattern(patterns.lobby.guildBuffPlusAreaSweep);
 				if (receiveGuildBuffAndAreaSweepResult.IsSuccess) {
 					macroService.PollPattern(patterns.general.tapEmptySpace, { DoClick: true, PredicatePattern: patterns.lobby.receiveGuildBuff.message });
 					macroService.PollPattern(patterns.lobby.receiveGuildBuff.message, { DoClick: true, PredicatePattern: patterns.lobby.level });
