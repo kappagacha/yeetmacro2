@@ -538,6 +538,7 @@ function claimGuildBuff() {
 			case 'lobby.level':
 				const receiveGuildBuffResult = macroService.FindPattern(patterns.lobby.receiveGuildBuff);
 				if (receiveGuildBuffResult.IsSuccess) {
+					macroService.PollPattern(patterns.lobby.receiveGuildBuff, { DoClick: true, PredicatePattern: patterns.lobby.receiveGuildBuff.message });
 					macroService.PollPattern(patterns.lobby.receiveGuildBuff.message, { DoClick: true, PredicatePattern: patterns.lobby.level });
 
 					if (macroService.IsRunning) {
@@ -549,8 +550,8 @@ function claimGuildBuff() {
 
 				const receiveGuildBuffAndAreaSweepResult = macroService.FindPattern(patterns.lobby.guildBuffPlusAreaSweep);
 				if (receiveGuildBuffAndAreaSweepResult.IsSuccess) {
-					macroService.PollPattern(patterns.general.tapEmptySpace, { DoClick: true, PredicatePattern: patterns.lobby.receiveGuildBuff.message });
-					macroService.PollPattern(patterns.lobby.receiveGuildBuff.message, { DoClick: true, PredicatePattern: patterns.lobby.level });
+					macroService.PollPattern(patterns.lobby.guildBuffPlusAreaSweep, { DoClick: true, PredicatePattern: patterns.general.tapEmptySpace });
+					macroService.PollPattern(patterns.general.tapEmptySpace, { DoClick: true, ClickPattern: patterns.lobby.receiveGuildBuff.message, PredicatePattern: patterns.lobby.level });
 
 					if (macroService.IsRunning) {
 						daily.claim.guildBuff.done.IsChecked = true;
