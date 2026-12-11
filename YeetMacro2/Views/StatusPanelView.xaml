@@ -15,12 +15,12 @@
             <Label Grid.Column="0" Margin="25,0,0,0" FontSize="Micro" Text="{Binding LogServiceViewModel.Info}" Padding="0" VerticalTextAlignment="Start" />
             <Label Grid.Column="1" FontSize="Micro" Text="{Binding LogServiceViewModel.Debug}" Padding="0" VerticalTextAlignment="Start" />
         </Grid>
-        <Grid HorizontalOptions="End">
+        <!--<Grid HorizontalOptions="End">
             <v:ToggleImageView IsToggled="{Binding IsRecording}" 
                                FontFamily="MaterialOutlined" 
                                Glyph="{x:Static ms:MaterialOutlined.Radio_button_checked}" 
                                Color="Gray"
                                ToggledColor="Red" />
-        </Grid>
+        </Grid>-->
     </Grid>
 </ContentView>
