@@ -67,6 +67,8 @@
                     <Entry Margin="5,0,0,0" VerticalOptions="Center" Text="{Binding Pattern.TextMatch.Text, Source={Reference thisView}, x:DataType=v:PatternView}" />
                     <Label Margin="5,0,0,0" VerticalOptions="Center" Padding="0" Text="Whitelist:" />
                     <Entry Margin="5,0,0,0" VerticalOptions="Center" Text="{Binding Pattern.TextMatch.WhiteList, Source={Reference thisView}, x:DataType=v:PatternView}" />
+                    <CheckBox x:Name="outputToMessageView" TranslationX="{OnPlatform WinUI=20, Android=10}" IsChecked="False" VerticalOptions="Center" />
+                    <Label Margin="0" VerticalOptions="Center" Padding="0" Text="Output to MessageView" />
                     <Button Text="Test" Command="{Binding TestPatternTextMatchCommand, Source={Reference thisView}, x:DataType=v:PatternView}">
                         <Button.CommandParameter>
                             <MultiBinding Converter="{conv:PassThroughConverter}">
@@ -74,6 +76,7 @@
                                 <Binding x:DataType="Entry" Path="Text" Source="{Reference xOffset}" />
                                 <Binding x:DataType="Entry" Path="Text" Source="{Reference yOffset}" />
                                 <Binding x:DataType="CheckBox" Path="IsChecked" Source="{Reference doTestCalc}" />
+                                <Binding x:DataType="CheckBox" Path="IsChecked" Source="{Reference outputToMessageView}" />
                             </MultiBinding>
                         </Button.CommandParameter>
                     </Button>

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Controls;
 using System.Text.Json;
 using System.Windows.Input;
 using YeetMacro2.Data.Models;
@@ -361,7 +362,7 @@ public partial class PatternNodeManagerViewModel : NodeManagerViewModel<PatternN
     [RelayCommand]
     private async Task TestPatternTextMatch(object[] values)
     {
-        if (values.Length != 4) return;
+        if (values.Length < 4) return;
 
         if (values[0] is Pattern pattern &&
             pattern != null &&
@@ -377,7 +378,23 @@ public partial class PatternNodeManagerViewModel : NodeManagerViewModel<PatternN
             _screenService.DrawClear();
             _screenService.DrawRectangle(pattern.Bounds.Offset(opts.Offset));
             var result = await _screenService.FindTextAsync(pattern, opts);
-            _toastService.Show($"TextMatch: {result}");
+
+            // Check if output to MessageView is requested
+            bool outputToMessageView = values.Length > 4 && values[4] is bool messageView && messageView;
+
+            if (outputToMessageView)
+            {
+                // Show result in MessageView
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    _screenService.ShowMessage($"TextMatch: {result}");
+                });
+            }
+            else
+            {
+                _toastService.Show($"TextMatch: {result}");
+            }
+
             Console.WriteLine($"TextMatch: {result}");
         }
     }
