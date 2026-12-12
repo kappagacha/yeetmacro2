@@ -11,6 +11,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <NoWarn>$(NoWarn);MVVMTK0050;MVVMTK0045;CS9057;NETSDK1202</NoWarn>
+    <CheckEolWorkloads>false</CheckEolWorkloads>
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
     
 		<!-- Display name -->
