@@ -24,10 +24,25 @@ jobs:
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
+        id: setup-dotnet
         with:
           dotnet-version: '9.0.300'
           cache: true
           cache-dependency-path: YeetMacro2/packages.lock.json
+
+      - name: Create global.json to pin SDK version
+        shell: pwsh
+        run: |
+          $globalJson = @{
+            sdk = @{
+              version = "${{ steps.setup-dotnet.outputs.dotnet-version }}"
+              rollForward = "latestPatch"
+              allowPrerelease = $false
+            }
+          } | ConvertTo-Json -Depth 5
+          $globalJson | Out-File -FilePath "${{ github.workspace }}/global.json" -Encoding utf8
+          Get-Content "${{ github.workspace }}/global.json"
+
       # https://blog.taranissoftware.com/build-net-maui-apps-with-github-actions
       - name: Install MAUI Workload
         run: dotnet workload install maui --ignore-failed-sources
