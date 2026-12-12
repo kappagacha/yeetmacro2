@@ -54,6 +54,7 @@
 		
 		<!-- Ensure MAUI classes are included -->
 		<AndroidIncludeAllNativeLibraries>true</AndroidIncludeAllNativeLibraries>
+		<TargetPlatformVersion>35.0</TargetPlatformVersion>
 	</PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release' AND $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
@@ -86,6 +87,7 @@
     <TrimMode>partial</TrimMode>
     
     <!-- Custom ProGuard rules -->
+		<TargetPlatformVersion>35.0</TargetPlatformVersion>
     <ProguardConfiguration>Platforms\Android\proguard-rules.pro</ProguardConfiguration>
   </PropertyGroup>
 
