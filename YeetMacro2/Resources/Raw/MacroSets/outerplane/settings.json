@@ -1667,8 +1667,8 @@
         "dimensionalSingularity"
       ],
       "$tags": [],
-      "$defaultValue": "dimensionalSingularity",
-      "$value": "dimensionalSingularity",
+      "$defaultValue": "weeklies",
+      "$value": "weeklies",
       "$position": 0,
       "$name": "type",
       "$path": "doWeeklies.type"
