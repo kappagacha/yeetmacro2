@@ -20454,10 +20454,10 @@
       "$patterns": [
         {
           "rawBounds": {
-            "x": 685.25,
-            "y": 311.25,
-            "width": 1172.5,
-            "height": 619.5
+            "x": 694.25,
+            "y": 305.25,
+            "width": 1152.5,
+            "height": 634
           },
           "resolution": {
             "width": 1920,
