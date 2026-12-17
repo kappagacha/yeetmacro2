@@ -20372,10 +20372,10 @@
       "$patterns": [
         {
           "rawBounds": {
-            "x": 689.25,
+            "x": 702.25,
             "y": 306.25,
-            "width": 1190.5,
-            "height": 606
+            "width": 1156.5,
+            "height": 629.5
           },
           "resolution": {
             "width": 1920,
@@ -24091,10 +24091,10 @@
           "$patterns": [
             {
               "rawBounds": {
-                "x": 695.25,
-                "y": 309.25,
-                "width": 1159.5,
-                "height": 616.5
+                "x": 694.25,
+                "y": 299.25,
+                "width": 1157.5,
+                "height": 628.5
               },
               "resolution": {
                 "width": 1920,
