@@ -11,7 +11,314 @@ function doInventory(type = '') {
 			return sellInventory();
 		case 'getItemStats':
 			return getItemStats();
+		case 'processSingularityGear':
+			return processSingularityGear();
+		case 'processSingularityGearType':
+			return processSingularityGearType();
+		case 'getSingularityStats':
+			return getSingularityStats();
+		case 'unequipSingularityGear':
+			return unequipSingularityGear();
+		case 'equipSingularityGear':
+			return equipSingularityGear();
 	}
+}
+
+function processSingularityGear() {
+	// TODO: need to add a way to skip
+	// unequipSingularityGear()
+
+	// need to be on an armor type gear to filter by set
+	macroService.PollPattern(patterns.inventory.changeGear.helmet, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.helmet.selected });
+
+	// filter gear
+	const filterResult = macroService.PollPattern(patterns.inventory.changeGear.filter, { DoClick: true, PredicatePattern: [patterns.inventory.changeGear.filter.apply, patterns.inventory.changeGear.filter.enabled] });
+	if (filterResult.PredicatePath === 'inventory.changeGear.filter.apply') {
+		applyFilterGearSets(['counterattack', 'lifesteal', 'penetration', 'criticalStrike'], { showSingularityGearOnly: true });
+	}
+
+	const singularityGearStats = [];
+	const armorGearType = ['helmet', 'chestArmor', 'gloves', 'boots'];
+
+	for (let armorType of armorGearType) {
+		macroService.PollPattern(patterns.inventory.changeGear[armorType], { DoClick: true, PredicatePattern: patterns.inventory.changeGear[armorType].selected });
+		sleep(500);
+		singularityGearStats.push(...processSingularityGearType(armorType));
+	}
+
+	settings.doInventory.singularityGearStats.Value = JSON.stringify(singularityGearStats, null, 2);
+
+	//return JSON.parse(settings.doInventory.singularityGearStats.Value);
+
+	return singularityGearStats;
+}
+
+function equipSingularityGear() {
+	// water boss => earth units + water DMG reduction gear
+	//macroService.PollPattern(patterns.inventory.hero.gear.helmet, { DoClick: true, ClickPattern: patterns.inventory.hero.gear.change, PredicatePattern: patterns.inventory.changeGear });
+
+	let singularityGear = JSON.parse(settings.doInventory.singularityGearStats.Value);
+	//const locations = ['left', 'top', 'right', 'bottom'];
+	const locationToPrefferedGear = {
+		top: { focusStat: 'attack', element: 'dark', armorSet: 'lifesteal' },
+		bottom: { focusStat: 'attack', element: 'dark', armorSet: 'lifesteal' },
+		//right: { focusStat: 'health', element: 'earth', armorSet: 'lifesteal' },
+		//right: { focusStat: 'health', element: 'water', armorSet: 'lifesteal' },
+		//bottom: { focusStat: 'attack', element: 'water', armorSet: 'lifesteal' }
+	}
+	for (let [location, prefferedGear] of Object.entries(locationToPrefferedGear)) {
+		macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
+		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
+		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
+		macroService.PollPattern(patterns.inventory.hero.gear.helmet, { DoClick: true, PredicatePattern: patterns.inventory.changeGear });
+
+		logger.info(`singularityGear.length: ${singularityGear.length}`);
+		const gearCombo = findOptimalGearCombination(singularityGear, prefferedGear);
+
+		singularityGear = equipGearCombo(singularityGear, gearCombo);
+		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
+	}
+}
+
+function equipGearCombo(singularityGear, gearCombo) {
+	const armorGearTypes = ['helmet', 'chestArmor', 'gloves', 'boots'];
+	//const targetArmorSets = ['counterattack', 'lifesteal', 'penetration', 'criticalStrike'];
+	let lastArmorFilter = '';
+
+	for (let armorType of armorGearTypes) {
+		const targetGear = gearCombo[armorType];
+		macroService.PollPattern(patterns.inventory.changeGear[armorType], { DoClick: true, PredicatePattern: patterns.inventory.changeGear[armorType].selected });
+		if (lastArmorFilter !== targetGear.armorSet) {
+			macroService.PollPattern([patterns.inventory.changeGear.filter, patterns.inventory.changeGear.filter.enabled], { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
+			applyFilterGearSets([targetGear.armorSet], { showSingularityGearOnly: true, clearFilter: true });
+			lastArmorFilter = targetGear.armorSet;
+		}
+
+		let selectedGearResult = macroService.FindPattern(patterns.inventory.changeGear.corner, { Limit: 4 });
+		const minYPoint = selectedGearResult.Points.reduce((minYPoint, p) => (minYPoint = minYPoint.Y <= p.Y ? minYPoint : p));
+		macroService.PollPoint(minYPoint, { PredicatePattern: patterns.inventory.changeGear.selected });
+
+		selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+		let equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
+			OffsetCalcType: 'None',
+			CenterX: selectedGearResult.Point.X,
+			CenterY: selectedGearResult.Point.Y - 110,
+			Width: 50,
+			Height: 50,
+			PathSuffix: `_${selectedGearResult.Point.X}x${selectedGearResult.Point.Y}y`
+		});
+		let equippedResult = macroService.FindPattern(equippedPattern);
+
+		let selectedGear = { ...getSingularityStats(), gearType: armorType };
+		let targetPoint = { Y: 0 };
+
+		const matchesTarget = (g) =>
+			g.focusStat === targetGear.focusStat && g.element === targetGear.element &&
+			g.armorSet === targetGear.armorSet && g.gearType === targetGear.gearType;
+
+		if (!equippedResult.IsSuccess && matchesTarget(selectedGear)) {
+			macroService.PollPattern(patterns.inventory.changeGear.equip, {
+				DoClick: true, PredicatePattern: patterns.inventory.changeGear.unequip
+			});
+		} else {
+			let searching = true;
+			while (macroService.IsRunning && searching) {
+				const result = macroService.PollPattern(patterns.inventory.changeGear.selected);
+				targetPoint = { X: result.Point.X, Y: result.Point.Y + 175 };
+				const selectedPattern = macroService.ClonePattern(patterns.inventory.changeGear.selected, {
+					OffsetCalcType: 'None',
+					CenterX: targetPoint.X,
+					CenterY: targetPoint.Y + 35,
+					Width: 50,
+					Height: 50,
+					PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y`
+				});
+				macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: selectedPattern });
+				let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+				equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
+					OffsetCalcType: 'None',
+					CenterX: selectedGearResult.Point.X,
+					CenterY: selectedGearResult.Point.Y - 110,
+					Width: 50,
+					Height: 50,
+					PathSuffix: `_${selectedGearResult.Point.X}x${selectedGearResult.Point.Y}y`
+				});
+				equippedResult = macroService.FindPattern(equippedPattern);
+				selectedGear = { ...getSingularityStats(), gearType: armorType };
+				searching = equippedResult.IsSuccess || !matchesTarget(selectedGear);
+				if (!searching) {
+					macroService.PollPattern(patterns.inventory.changeGear.equip, {
+						DoClick: true, PredicatePattern: patterns.inventory.changeGear.unequip
+					});
+				}
+			}
+		}
+
+		const index = singularityGear.findIndex(matchesTarget);
+		if (index === -1) {
+			throw {
+				targetGear,
+				singularityGear
+			};
+		}
+		singularityGear.splice(index, 1);
+	}
+	return singularityGear;
+}
+
+function unequipSingularityGear() {
+	const loopPatterns = [patterns.lobby.level, patterns.titles.inventory];
+
+	while (macroService.IsRunning) {
+		const loopResult = macroService.PollPattern(loopPatterns);
+		switch (loopResult.Path) {
+			case 'lobby.level':
+				logger.info('unequipSingularityGear: click inventory tab');
+				macroService.ClickPattern(patterns.tabs.inventory);
+				sleep(500);
+				break;
+			case 'titles.inventory':
+				logger.info('unequipSingularityGear: start');
+				// pick an armor for the filter
+				macroService.PollPattern(patterns.inventory.filter.helmet, { DoClick: true, PredicatePattern: patterns.inventory.filter.helmet.selected });
+
+				const filterResult = macroService.PollPattern(patterns.inventory.filter, { DoClick: true, PredicatePattern: [patterns.inventory.filter.apply, patterns.inventory.filter.enabled] });
+				if (filterResult.PredicatePath === 'inventory.filter.apply') {
+					applyFilterGearSets(['counterattack', 'lifesteal', 'penetration', 'criticalStrike'], { showSingularityGearOnly: true });
+				}
+				const gearTypes = ['helmet', 'chestArmor', 'gloves', 'boots'];
+				for (let gearType of gearTypes) {
+					macroService.PollPattern(patterns.inventory.filter[gearType], { DoClick: true, PredicatePattern: patterns.inventory.filter[gearType].selected });
+
+					const equippedResult = macroService.FindPattern(patterns.inventory.item.equipped, { Limit: 50 });
+					if (equippedResult.IsSuccess) {
+						const sortedEquippedPoints = equippedResult.Points.sort((a, b) => {
+							// First compare Y values
+							const yDiff = a.Y - b.Y;
+
+							// If Y difference is greater than padding, sort by Y
+							// Otherwise, sort by X
+							return Math.abs(yDiff) > 3 ? yDiff : a.X - b.X;
+						});
+						for (let p of sortedEquippedPoints) {
+							const targetSelectedPattern = macroService.ClonePattern(patterns.inventory.selected, { OffsetCalcType: 'None', CenterX: p.X, CenterY: p.Y + 115, Width: 50, Height: 50, PathSuffix: `_${p.X}x${p.Y}y` });
+							macroService.PollPoint(p, { DoClick: true, PredicatePattern: targetSelectedPattern });
+							macroService.PollPattern(patterns.inventory.item.unequip, { DoClick: true, PredicatePattern: patterns.inventory.item.unequip.disabled });
+						}
+					}
+				}
+
+				return;
+		}
+		sleep(1_000);
+	}
+}
+
+function applyFilterGearSets(sets, opts) {
+	if (opts.clearFilter) {
+		macroService.ClickPattern(patterns.inventory.changeGear.filter.clear);
+		sleep(200);
+	}
+	if (opts.showSingularityGearOnly) macroService.PollPattern(patterns.inventory.changeGear.filter.showSingularityGearOnly.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.showSingularityGearOnly.enabled });
+	//if (opts.excludeEquippedGear) macroService.PollPattern(patterns.inventory.changeGear.filter.excludeEquippedGear.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.excludeEquippedGear.enabled });
+
+	macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.setEffect.apply });
+	for (let set of sets) {
+		macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect[set], { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.setEffect[set].selected });
+	}
+	macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect.apply, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.apply, { DoClick: true, PredicatePattern: [patterns.inventory.changeGear.filter.enabled, patterns.inventory.filter.enabled] });
+}
+
+function processSingularityGearType(gearType) {
+	const singularityGearStats = [];
+
+	let selectedGearResult = macroService.FindPattern(patterns.inventory.changeGear.corner, { Limit: 4 });
+	const minYPoint = selectedGearResult.Points.reduce((minYPoint, p) => (minYPoint = minYPoint.Y <= p.Y ? minYPoint : p));
+	macroService.PollPoint(minYPoint, { PredicatePattern: patterns.inventory.changeGear.selected });
+
+	let targetPoint = { Y: 0 };
+	let shouldContinueScroll = true;
+
+	singularityGearStats.push({ ...getSingularityStats(), gearType });
+
+	while (macroService.IsRunning && shouldContinueScroll) {
+		while (macroService.IsRunning && targetPoint.Y < 800) {
+			// go to next gear
+			selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+			targetPoint = { X: selectedGearResult.Point.X, Y: selectedGearResult.Point.Y + 175 };
+			const targetSelectedPattern = macroService.ClonePattern(patterns.inventory.changeGear.selected, { OffsetCalcType: 'None', CenterX: targetPoint.X, CenterY: targetPoint.Y + 35, Width: 50, Height: 50, PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y` });
+			// click the next gear
+			macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: targetSelectedPattern });
+			// gather stats
+			singularityGearStats.push({ ...getSingularityStats(), gearType });
+		}
+		targetPoint = { Y: 0 };
+		shouldContinueScroll = gearSwipeDown();
+	}
+
+	return singularityGearStats;
+	function gearSwipeDown() {
+		let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+		const swipeDownOriginalBounds = patterns.inventory.changeGear.swipeDown?.Pattern?.RawBounds ||
+			patterns.inventory.changeGear.swipeDown.$patterns[0].rawBounds;
+		const swipeDownHeight = swipeDownOriginalBounds.height ?? swipeDownOriginalBounds.Height;
+		const targetY = selectedGearResult.Point.Y - swipeDownHeight;
+		const swipeDownPattern = macroService.ClonePattern(patterns.inventory.changeGear.swipeDown, {
+			Y: targetY,
+			Path: `inventory.gear.swipeDown_y${targetY}`,
+			OffsetCalcType: 'DockRight'
+		});
+		macroService.SwipePattern(swipeDownPattern);
+		sleep(1000);
+
+		const selectedGearMovedResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+		const diff = Math.abs(selectedGearResult.Point.Y - selectedGearMovedResult.Point.Y);
+		return diff > 5;	// return true if selected gear got moved enough
+	}
+}
+
+function getSingularityStats() {
+	const gearStatsRawBounds = patterns.inventory.changeGear.stats?.Pattern?.RawBounds || patterns.inventory.changeGear.stats.$patterns[0].rawBounds;
+	const focusStatTypePatterns = ['health', 'attack', 'defence'].map(ist => patterns.inventory.item.stat2.statType[ist]);
+	const focusStatCloneOpts = {
+		PathSuffix: '_focusStat',
+		OffsetCalcType: 'DockRight',
+		RawBounds: {
+			X: gearStatsRawBounds.X ?? gearStatsRawBounds.x,
+			Y: gearStatsRawBounds.Y ?? gearStatsRawBounds.y,
+			Width: gearStatsRawBounds.Width ?? gearStatsRawBounds.width,
+			Height: gearStatsRawBounds.Height ?? gearStatsRawBounds.height
+		}
+	};
+	const focusStatPatterns = focusStatTypePatterns.map(p => macroService.ClonePattern(p, focusStatCloneOpts));
+	const focusStat = focusStatPatterns.reduce((acc, p) => {
+		const r = macroService.FindPattern(p);
+		const stat = p.Path.split(/[._]/).at(-2);
+		return r.IsSuccess ? stat : acc;
+	}, 'none');
+
+	const elementEffectPatterns = ['earth', 'water', 'fire', 'light', 'dark', 'noElement', 'dimensionalSingularity']
+		.map(e => patterns.inventory.changeGear.effects[e]);
+	const elementResultPattern = macroService.PollPattern(elementEffectPatterns);
+	const element = elementResultPattern?.Path?.split('.')?.at(-1);
+
+	const armorSets = ['lifesteal', 'criticalStrike', 'counterattack', 'penetration'];
+	const armorSetRawBounds = patterns.inventory.changeGear.armorSet?.Pattern?.RawBounds || patterns.inventory.changeGear.armorSet.$patterns[0].rawBounds;
+	const armorSetCloneOpts = {
+		PathSuffix: '_singularity',
+		OffsetCalcType: 'DockRight',
+		RawBounds: {
+			X: armorSetRawBounds.X ?? armorSetRawBounds.x,
+			Y: armorSetRawBounds.Y ?? armorSetRawBounds.y,
+			Width: armorSetRawBounds.Width ?? armorSetRawBounds.width,
+			Height: armorSetRawBounds.Height ?? armorSetRawBounds.height
+		}
+	};
+
+	const armorSetPatterns = armorSets.map(as => macroService.ClonePattern(patterns.inventory.item.stat2.sets[as], armorSetCloneOpts));
+	const armorSet = macroService.PollPattern(armorSetPatterns).Path?.split(/[._]/).at(-2);
+	return { focusStat, element, armorSet };
 }
 
 function lockInventory() {
@@ -251,6 +558,103 @@ function sellInventory() {
 		macroService.PollPattern(patterns.inventory.sell.ok, { DoClick: true, PredicatePattern: patterns.general.tapEmptySpace });
 		macroService.PollPattern(patterns.general.tapEmptySpace, { DoClick: true, PredicatePattern: patterns.titles.inventory });
 	}
+}
+
+function findOptimalGearCombination(gearData, opts = {}) {
+    let bestCombination = null;
+    let bestPoints = 0;
+
+    // Evaluate all possible combinations and keep track of the best one
+    for (const helmet of gearData.filter(g => g.gearType === 'helmet')) {
+		for (const chestArmor of gearData.filter(g => g.gearType === 'chestArmor')) {
+            for (const gloves of gearData.filter(g => g.gearType === 'gloves')) {
+                for (const boots of gearData.filter(g => g.gearType === 'boots')) {
+					const combination = [helmet, chestArmor, gloves, boots];
+
+                    const result = validateAndScoreCombination(combination, opts);
+                    if (result.isValid && result.totalPoints > bestPoints) {
+                        bestPoints = result.totalPoints;
+                        bestCombination = {
+                            points: result.totalPoints,
+							targetArmorSet: opts.armorSet,
+							targetElement: opts.element,
+							targetFocustStat: opts.focusStat,
+							helmet,
+							chestArmor,
+							gloves,
+							boots
+                        };
+                    }
+                }
+            }
+        }
+    }
+
+    if (bestCombination) {
+        return bestCombination;
+    }
+
+    throw new Error(`No valid gear combination found for focusStat='${opts.focusStat}', element='${opts.element}', armorSet='${opts.armorSet}'`);
+}
+
+function validateAndScoreCombination(combination, opts) {
+    const preferredFocusStat = opts.focusStat;
+	const preferredArmorSet = opts.armorSet;
+	const preferredElement = opts.element;
+	let preferredArmorSetCount = 0;
+	let otherArmorSet = [];
+
+	for (let armor of combination) {
+		if (preferredArmorSetCount < 2 && armor.armorSet == preferredArmorSet) {
+			preferredArmorSetCount++;
+		} else {
+			otherArmorSet.push(armor);
+		}
+	}
+
+	// Requirement 1: Get 2 gear items with the preferred armorSet
+	if (preferredArmorSetCount < 2) {
+		return { isValid: false, totalPoints: 0, message: `Not enough preferred armor set: ${preferredArmorSet}` };
+	}
+
+	// Requirement 2: The remaining 2 gear pieces must match each other
+	if (otherArmorSet[0].armorSet != otherArmorSet[1].armorSet) {
+		return { isValid: false, totalPoints: 0, message: `Remaining armor set besides preferred armod doesn't match` };
+	}
+
+    // Calculate points with proper ordering:
+    // 1. Focus stat matching
+    // 2. Element matching (only if < 60 points so far)
+    // 3. Armor set bonus
+
+    let points = 0;
+
+    // Focus stat matching
+    for (const gear of combination) {
+        if (gear.focusStat !== 'none' && gear.focusStat !== undefined) {
+            if (gear.focusStat === preferredFocusStat) {
+                points += 1;
+            }
+        }
+    }
+
+    // Element matching only contributes if under 60 points
+    if (points < 60) {
+        for (const gear of combination) {
+            if (gear.element === preferredElement) {
+                points += 40;
+                break;
+            } else if (gear.element === 'noElement') {
+                points += 20;
+            }
+        }
+    }
+
+    if (points < 60) {
+        return { isValid: false, totalPoints: 0 };
+    }
+
+    return { isValid: true, totalPoints: points };
 }
 
 function getItemStats() {
