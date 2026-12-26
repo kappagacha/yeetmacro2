@@ -65,19 +65,49 @@ function equipSingularityGear() {
 		//right: { focusStat: 'health', element: 'earth', armorSet: 'lifesteal' },
 		//right: { focusStat: 'health', element: 'water', armorSet: 'lifesteal' },
 		//bottom: { focusStat: 'attack', element: 'water', armorSet: 'lifesteal' }
-	}
+	};
+	const locationToTalismanStat = {
+		left: 'attack',		// TODO: change to main damage dealer stat
+		top: 'critDmg',
+		right: 'dmgReduction',
+		bottom: 'dmgIncrease'
+	};
+
 	for (let [location, prefferedGear] of Object.entries(locationToPrefferedGear)) {
 		macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
 		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
+
+		const talismanStat = locationToTalismanStat[location];
+		equipTalisman(talismanStat);
+		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.inventory.hero.gear.changeGear, PredicatePattern: patterns.inventory.hero.gear.changeGear });
+
 		macroService.PollPattern(patterns.inventory.hero.gear.helmet, { DoClick: true, PredicatePattern: patterns.inventory.changeGear });
 
 		logger.info(`singularityGear.length: ${singularityGear.length}`);
 		const gearCombo = findOptimalGearCombination(singularityGear, prefferedGear);
-
+		
 		singularityGear = equipGearCombo(singularityGear, gearCombo);
+		macroService.PollPattern(patterns.inventory.changeGear[armorType], { DoClick: true, PredicatePattern: patterns.inventory.changeGear[armorType].selected });
+
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
 	}
+}
+
+function equipTalisman(talismanType) {
+	let talismanType = 'attack';
+
+	macroService.PollPattern(patterns.inventory.hero.gear.talisman, { DoClick: true, ClickPattern: patterns.inventory.hero.gear.unequip, PredicatePattern: patterns.inventory.changeGear });
+	macroService.PollPattern(patterns.inventory.changeGear.filter, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.teamStat, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply2 });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.teamStat[talismanType], { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.teamStat[talismanType].selected });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.apply2, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.apply, { DoClick: true, PredicatePattern: [patterns.inventory.changeGear.filter.enabled, patterns.inventory.filter.enabled] });
+	const cornerResult = macroService.FindPattern(patterns.inventory.changeGear.corner, { Limit: 4 });
+	const minYPoint = cornerResult.Points.reduce((minYPoint, p) => (minYPoint = minYPoint.Y <= p.Y ? minYPoint : p));
+	macroService.PollPoint(minYPoint, { PredicatePattern: patterns.inventory.changeGear.selected });
+
+	macroService.PollPattern(patterns.inventory.changeGear.equip, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.unequip });
 }
 
 function equipGearCombo(singularityGear, gearCombo) {
@@ -222,11 +252,11 @@ function applyFilterGearSets(sets, opts) {
 	if (opts.showSingularityGearOnly) macroService.PollPattern(patterns.inventory.changeGear.filter.showSingularityGearOnly.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.showSingularityGearOnly.enabled });
 	//if (opts.excludeEquippedGear) macroService.PollPattern(patterns.inventory.changeGear.filter.excludeEquippedGear.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.excludeEquippedGear.enabled });
 
-	macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.setEffect.apply });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply2 });
 	for (let set of sets) {
 		macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect[set], { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.setEffect[set].selected });
 	}
-	macroService.PollPattern(patterns.inventory.changeGear.filter.setEffect.apply, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
+	macroService.PollPattern(patterns.inventory.changeGear.filter.apply2, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply });
 	macroService.PollPattern(patterns.inventory.changeGear.filter.apply, { DoClick: true, PredicatePattern: [patterns.inventory.changeGear.filter.enabled, patterns.inventory.filter.enabled] });
 }
 
