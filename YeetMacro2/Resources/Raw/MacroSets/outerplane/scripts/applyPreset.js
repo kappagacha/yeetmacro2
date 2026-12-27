@@ -43,7 +43,7 @@ function applyPreset(teamSlot, opts = {}) {
 
 function applyPresetFromLocation(location, opts = {}) {
 	const locationToDelimiter = { left: '[<(]', top: '\\*', right: '[>)]', bottom: '=' };
-	const delimiter = locationToDelimiter[location];
+	let delimiter = locationToDelimiter[location];
 	const battleTypeToAbbreviation = { defender: 'DEF', striker: 'STR', ranger: 'RAN', mage: 'MAG', 'healer': 'HLR' };
 	const unitTitleAndName = macroService.FindText(patterns.battle.teamFormation.unitTitleAndName);
 	const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'].map(el => patterns.battle.teamFormation.battleTypes2[el]);
@@ -77,7 +77,7 @@ function applyPresetFromLocation(location, opts = {}) {
 	const presetRegex = new RegExp(strRegex);
 	const currentPreset = macroService.FindText(patterns.battle.teamFormation.preset.current);
 	//logger.info(unitTitleAndName.replace(/\n/g, ' '));
-	logger.info(`regex: ${presetRegex}    ||   currentPreset: ${currentPreset}`);
+	logger.info(`regex: ${strRegex}, currentPreset: ${currentPreset}, unitTitleAndName: ${unitTitleAndName}`);
 	if (currentPreset.match(presetRegex)) {
 		macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60, Y: 50 }, PredicatePattern: patterns.general.back });
 		return;

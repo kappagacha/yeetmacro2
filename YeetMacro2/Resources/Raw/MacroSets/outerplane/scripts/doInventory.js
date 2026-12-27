@@ -151,7 +151,7 @@ function equipSingularityGear() {
 			applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
 			macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
 		}
-		
+
 		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
 
@@ -159,11 +159,6 @@ function equipSingularityGear() {
 		logger.info(`equipSingularityGear[${location}: equipping weapon`);
 		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const weapon = singularityWeapons[weaponIdx];
-		throw {
-			targetElemen: config.element,
-			weaponIdx,
-			weapon
-		}
 		equipWeapon(weapon);
 		singularityWeapons.splice(weaponIdx, 1);	// remove from pool
 		logger.info(`equipSingularityGear[${location}: weapon equipped`);
@@ -257,7 +252,7 @@ function equipGear(targetGear) {
 		doEquip();
 		return;
 	}
-	
+
 	let searching = true;
 	while (macroService.IsRunning && searching) {
 		const result = macroService.PollPattern(patterns.inventory.changeGear.selected);
@@ -325,7 +320,7 @@ function equipGearCombo(singularityArmor, gearCombo) {
 			lastArmorFilter = targetGear.armorSet;
 		}
 		equipGear(targetGear);
-		
+
 		const matchesTarget = (g) =>
 			g.focusStat === targetGear.focusStat && g.element === targetGear.element &&
 			g.armorSet === targetGear.armorSet && g.gearType === targetGear.gearType;
@@ -388,7 +383,7 @@ function unequipSingularityGear() {
 }
 
 function applyFilterGearSets(opts) {
-	const filterResult = macroService.PollPattern([patterns.inventory.filter, patterns.inventory.filter.enabled, patterns.inventory.changeGear.filter,  patterns.inventory.changeGear.filter.enabled]);
+	const filterResult = macroService.PollPattern([patterns.inventory.filter, patterns.inventory.filter.enabled, patterns.inventory.changeGear.filter, patterns.inventory.changeGear.filter.enabled]);
 
 	if (opts.skipIfFilteredAlready && filterResult.Path.includes('enabled')) {
 		return;
@@ -479,7 +474,7 @@ function lockInventory() {
 	let processedCount = 0;
 
 	outerLoop: while ((Math.abs(lastSelectedResult.Point.X - selectedResult.Point.X) > 15 ||
-			Math.abs(lastSelectedResult.Point.Y - selectedResult.Point.Y) > 15)) {
+		Math.abs(lastSelectedResult.Point.Y - selectedResult.Point.Y) > 15)) {
 		if (!macroService.IsRunning) break;
 
 		const itemResultLegendary = macroService.FindPattern(patterns.inventory.item.corner.legendary, { Limit: 100 });
@@ -726,7 +721,7 @@ function findBestWeapon(weaponList, opts = {}) {
 	idx = weaponList.findIndex(w => w.battleType === opts.battleType);
 	if (idx !== -1) return idx;
 
-	throw new Error(`No valid gear combination found for battleType='${opts.battleType}' focusStat='${ opts.focusStat }', element='${ opts.element }'`);
+	throw new Error(`No valid gear combination found for battleType='${opts.battleType}' focusStat='${opts.focusStat}', element='${opts.element}'`);
 }
 
 function findBestAccessory(accessoryList, opts = {}) {
@@ -752,21 +747,21 @@ function findBestAccessory(accessoryList, opts = {}) {
 }
 
 function findOptimalArmorCombination(armor, opts = {}) {
-    let bestCombination = null;
-    let bestPoints = 0;
+	let bestCombination = null;
+	let bestPoints = 0;
 
-    // Evaluate all possible combinations and keep track of the best one
-    for (const helmet of armor.helmet) {
+	// Evaluate all possible combinations and keep track of the best one
+	for (const helmet of armor.helmet) {
 		for (const chestArmor of armor.chestArmor) {
-            for (const gloves of armor.gloves) {
-                for (const boots of armor.boots) {
+			for (const gloves of armor.gloves) {
+				for (const boots of armor.boots) {
 					const combination = [helmet, chestArmor, gloves, boots];
 
-                    const result = validateAndScoreCombination(combination, opts);
-                    if (result.isValid && result.totalPoints > bestPoints) {
-                        bestPoints = result.totalPoints;
-                        bestCombination = {
-                            points: result.totalPoints,
+					const result = validateAndScoreCombination(combination, opts);
+					if (result.isValid && result.totalPoints > bestPoints) {
+						bestPoints = result.totalPoints;
+						bestCombination = {
+							points: result.totalPoints,
 							targetArmorSet: opts.armorSet,
 							targetElement: opts.element,
 							targetFocustStat: opts.focusStat,
@@ -774,22 +769,22 @@ function findOptimalArmorCombination(armor, opts = {}) {
 							chestArmor,
 							gloves,
 							boots
-                        };
-                    }
-                }
-            }
-        }
-    }
+						};
+					}
+				}
+			}
+		}
+	}
 
-    if (bestCombination) {
-        return bestCombination;
-    }
+	if (bestCombination) {
+		return bestCombination;
+	}
 
-    throw new Error(`No valid gear combination found for focusStat='${opts.focusStat}', element='${opts.element}', armorSet='${opts.armorSet}'`);
+	throw new Error(`No valid gear combination found for focusStat='${opts.focusStat}', element='${opts.element}', armorSet='${opts.armorSet}'`);
 }
 
 function validateAndScoreCombination(combination, opts) {
-    const preferredFocusStat = opts.focusStat;
+	const preferredFocusStat = opts.focusStat;
 	const preferredArmorSet = opts.armorSet;
 	const preferredElement = opts.element;
 	let preferredArmorSetCount = 0;
@@ -813,39 +808,39 @@ function validateAndScoreCombination(combination, opts) {
 		return { isValid: false, totalPoints: 0, message: `Remaining armor set besides preferred armod doesn't match` };
 	}
 
-    // Calculate points with proper ordering:
-    // 1. Focus stat matching
-    // 2. Element matching (only if < 60 points so far)
-    // 3. Armor set bonus
+	// Calculate points with proper ordering:
+	// 1. Focus stat matching
+	// 2. Element matching (only if < 60 points so far)
+	// 3. Armor set bonus
 
-    let points = 0;
+	let points = 0;
 
-    // Focus stat matching
-    for (const gear of combination) {
-        if (gear.focusStat !== 'none' && gear.focusStat !== undefined) {
-            if (gear.focusStat === preferredFocusStat) {
-                points += 1;
-            }
-        }
-    }
+	// Focus stat matching
+	for (const gear of combination) {
+		if (gear.focusStat !== 'none' && gear.focusStat !== undefined) {
+			if (gear.focusStat === preferredFocusStat) {
+				points += 1;
+			}
+		}
+	}
 
-    // Element matching only contributes if under 60 points
-    if (points < 60) {
-        for (const gear of combination) {
-            if (gear.element === preferredElement) {
-                points += 40;
-                break;
-            } else if (gear.element === 'noElement') {
-                points += 20;
-            }
-        }
-    }
+	// Element matching only contributes if under 60 points
+	if (points < 60) {
+		for (const gear of combination) {
+			if (gear.element === preferredElement) {
+				points += 40;
+				break;
+			} else if (gear.element === 'noElement') {
+				points += 20;
+			}
+		}
+	}
 
-    if (points < 60) {
-        return { isValid: false, totalPoints: 0 };
-    }
+	if (points < 60) {
+		return { isValid: false, totalPoints: 0 };
+	}
 
-    return { isValid: true, totalPoints: points };
+	return { isValid: true, totalPoints: points };
 }
 
 function getItemStats() {
@@ -857,33 +852,19 @@ function getItemStats() {
 	item.itemGrade = macroService.PollPattern(itemGradePatterns).Path?.split('.').pop();
 	item.itemType = macroService.PollPattern(itemTypePatterns).Path?.split('.').pop();
 
-	const primary1RawBounds = patterns.inventory.item.stat2.primary1?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary1.$patterns[0].rawBounds;
-	const primary1CalcOffsetType = patterns.inventory.item.stat2.primary1?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary1.$patterns[0].offsetCalcType;
 	const primary1CloneOpts = {
 		PathSuffix: '_primary1',
-		OffsetCalcType: primary1CalcOffsetType,
-		RawBounds: {
-			X: primary1RawBounds.X ?? primary1RawBounds.x,
-			Y: primary1RawBounds.Y ?? primary1RawBounds.y,
-			Width: primary1RawBounds.Width ?? primary1RawBounds.width,
-			Height: primary1RawBounds.Height ?? primary1RawBounds.height
-		}
+		OffsetCalcType: 'DockLeft',
+		BoundsPattern: patterns.inventory.item.stat2.primary1
 	};
 	const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
 	item.primary1 = macroService.PollPattern(primary1Patterns).Path?.split('.').pop()?.split('_')[0];
 
 	if (item.itemType === 'weapon') {
-		const primary2RawBounds = patterns.inventory.item.stat2.primary2?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary2.$patterns[0].rawBounds;
-		const primary2CalcOffsetType = patterns.inventory.item.stat2.primary2?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary2.$patterns[0].offsetCalcType;
 		const primary2CloneOpts = {
 			PathSuffix: '_primary2',
-			OffsetCalcType: primary2CalcOffsetType,
-			RawBounds: {
-				X: primary2RawBounds.X ?? primary2RawBounds.x,
-				Y: primary2RawBounds.Y ?? primary2RawBounds.y,
-				Width: primary2RawBounds.Width ?? primary2RawBounds.width,
-				Height: primary2RawBounds.Height ?? primary2RawBounds.height
-			}
+			OffsetCalcType: 'DockLeft',
+			BoundsPattern: patterns.inventory.item.stat2.primary2
 		};
 		const primary2Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary2CloneOpts));
 		item.primary2 = macroService.PollPattern(primary2Patterns).Path?.split('.').pop()?.split('_')[0];
@@ -892,17 +873,10 @@ function getItemStats() {
 	}
 
 	for (let i = 1; i <= 4; i++) {
-		const secondaryRawBounds = patterns.inventory.item.stat2[`secondary${i}`]?.Pattern?.RawBounds || patterns.inventory.item.stat2[`secondary${i}`].$patterns[0].rawBounds;
-		const secondaryCalcOffsetType = patterns.inventory.item.stat2[`secondary${i}`]?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2[`secondary${i}`].$patterns[0].offsetCalcType;
 		const secondaryCloneOpts = {
 			PathSuffix: `_secondary${i}`,
-			OffsetCalcType: secondaryCalcOffsetType,
-			RawBounds: {
-				X: secondaryRawBounds.X ?? secondaryRawBounds.x,
-				Y: secondaryRawBounds.Y ?? secondaryRawBounds.y,
-				Width: secondaryRawBounds.Width ?? secondaryRawBounds.width,
-				Height: secondaryRawBounds.Height ?? secondaryRawBounds.height
-			}
+			OffsetCalcType: 'DockLeft',
+			BoundsPattern: patterns.inventory.item.stat2[`secondary${i}`]
 		};
 		const plusPattern = macroService.ClonePattern(patterns.inventory.item.stat2.plus, secondaryCloneOpts);
 		const plusResult = macroService.FindPattern(plusPattern);
@@ -1165,49 +1139,29 @@ function getItemStats() {
 function getSingularityStats(changeGearMode) {
 	const xOffSet = changeGearMode ? 608 : 0;
 	const itemTypePatterns = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'].map(it => {
-		const itemTypeRawBounds = patterns.inventory.item.stat2.type[it]?.Pattern?.RawBounds || patterns.inventory.item.stat2.type[it].$patterns[0].rawBounds;
 		return macroService.ClonePattern(patterns.inventory.item.stat2.type[it], {
 			PathSuffix: `_x${xOffSet}`,
-			RawBounds: {
-				X: (itemTypeRawBounds.X ?? itemTypeRawBounds.x) + xOffSet,
-				Y: itemTypeRawBounds.Y ?? itemTypeRawBounds.y,
-				Width: itemTypeRawBounds.Width ?? itemTypeRawBounds.width,
-				Height: itemTypeRawBounds.Height ?? itemTypeRawBounds.height
-			}
+			Offset: { X: xOffSet }
 		});
 	});
 	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defence', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 	const gearType = macroService.PollPattern(itemTypePatterns).Path?.split(/[._]/).at(-2);
-	
+
 	let focusStat, armorSet, battleType;
 
 	if (gearType === 'weapon') {
-		const primary2RawBounds = patterns.inventory.item.stat2.primary2?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary2.$patterns[0].rawBounds;
-		const primary2CalcOffsetType = patterns.inventory.item.stat2.primary2?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary2.$patterns[0].offsetCalcType;
-		const primary2CloneOpts = {
-			PathSuffix: '_primary2',
-			OffsetCalcType: primary2CalcOffsetType,
-			RawBounds: {
-				X: (primary2RawBounds.X ?? primary2RawBounds.x) + xOffSet,
-				Y: primary2RawBounds.Y ?? primary2RawBounds.y,
-				Width: primary2RawBounds.Width ?? primary2RawBounds.width,
-				Height: primary2RawBounds.Height ?? primary2RawBounds.height
-			}
-		};
-		const primary2Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary2CloneOpts));
+		const primary2Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, {
+			PathSuffix: `_x${xOffSet}`,
+			Offset: { X: xOffSet },
+			BoundsPattern: patterns.inventory.item.stat2.primary2
+		}));
 		focusStat = macroService.PollPattern(primary2Patterns).Path?.split(/[._]/).at(-2);
 	} else if (gearType === 'accessory') {
-		const primary1RawBounds = patterns.inventory.item.stat2.primary1?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary1.$patterns[0].rawBounds;
-		const primary1CalcOffsetType = patterns.inventory.item.stat2.primary1?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary1.$patterns[0].offsetCalcType;
 		const primary1CloneOpts = {
 			PathSuffix: '_primary1',
-			OffsetCalcType: primary1CalcOffsetType,
-			RawBounds: {
-				X: (primary1RawBounds.X ?? primary1RawBounds.x) + xOffSet,
-				Y: primary1RawBounds.Y ?? primary1RawBounds.y,
-				Width: primary1RawBounds.Width ?? primary1RawBounds.width,
-				Height: primary1RawBounds.Height ?? primary1RawBounds.height
-			}
+			OffsetCalcType: 'DockLeft',
+			Offset: { X: xOffSet },
+			BoundsPattern: patterns.inventory.item.stat2.primary1
 		};
 		const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
 		const primary1Stat = macroService.PollPattern(primary1Patterns).Path?.split(/[._]/).at(-2);
@@ -1221,15 +1175,9 @@ function getSingularityStats(changeGearMode) {
 		const armorSets = ['lifesteal', 'criticalStrike', 'counterattack', 'penetration'];
 		const armorSetPatterns = armorSets
 			.map(as => {
-				const armorSetRawBounds = patterns.inventory.item.stat2.sets[as]?.Pattern?.RawBounds || patterns.inventory.item.stat2.sets[as].$patterns[0].rawBounds;
 				return macroService.ClonePattern(patterns.inventory.item.stat2.sets[as], {
 					PathSuffix: `_x${xOffSet}`,
-					RawBounds: {
-						X: (armorSetRawBounds.X ?? armorSetRawBounds.x) + xOffSet,
-						Y: armorSetRawBounds.Y ?? armorSetRawBounds.y,
-						Width: armorSetRawBounds.Width ?? armorSetRawBounds.width,
-						Height: armorSetRawBounds.Height ?? armorSetRawBounds.height
-					}
+					Offset: { X: xOffSet }
 				});
 			});
 		armorSet = macroService.PollPattern(armorSetPatterns).Path?.split(/[._]/).at(-2);
@@ -1239,32 +1187,21 @@ function getSingularityStats(changeGearMode) {
 		const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'];
 		const battleTypePatterns = battleTypes
 			.map(bt => {
-				const battleTypeRawBounds = patterns.inventory.item.stat.battleType[bt]?.Pattern?.RawBounds || patterns.inventory.item.stat.battleType[bt].$patterns[0].rawBounds;
 				return macroService.ClonePattern(patterns.inventory.item.stat.battleType[bt], {
 					PathSuffix: `_x${xOffSet}`,
-					RawBounds: {
-						X: (battleTypeRawBounds.X ?? battleTypeRawBounds.x) + xOffSet,
-						Y: battleTypeRawBounds.Y ?? battleTypeRawBounds.y,
-						Width: battleTypeRawBounds.Width ?? battleTypeRawBounds.width,
-						Height: battleTypeRawBounds.Height ?? battleTypeRawBounds.height
-					}
+					Offset: { X: xOffSet }
 				});
 			});
 		battleType = macroService.PollPattern(battleTypePatterns).Path?.split(/[._]/).at(-2);
 	}
 
 	if (!focusStat) {
-		const gearStatsRawBounds = patterns.inventory.changeGear.stats?.Pattern?.RawBounds || patterns.inventory.changeGear.stats.$patterns[0].rawBounds;
 		const focusStatTypePatterns = ['health', 'attack', 'defence'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 		const focusStatCloneOpts = {
 			PathSuffix: '_focusStat',
 			OffsetCalcType: 'None',
-			RawBounds: {
-				X: (gearStatsRawBounds.X ?? gearStatsRawBounds.x) + xOffSet,
-				Y: gearStatsRawBounds.Y ?? gearStatsRawBounds.y,
-				Width: gearStatsRawBounds.Width ?? gearStatsRawBounds.width,
-				Height: gearStatsRawBounds.Height ?? gearStatsRawBounds.height
-			}
+			Offset: { X: xOffSet },
+			BoundsPattern: patterns.inventory.changeGear.stats
 		};
 		const focusStatPatterns = focusStatTypePatterns.map(p => macroService.ClonePattern(p, focusStatCloneOpts));
 		focusStat = focusStatPatterns.reduce((acc, p) => {
@@ -1276,15 +1213,9 @@ function getSingularityStats(changeGearMode) {
 
 	const elementEffectPatterns = ['earth', 'water', 'fire', 'light', 'dark', 'noElement', 'dimensionalSingularity']
 		.map(e => {
-			const effectRawBounds = patterns.inventory.changeGear.effects[e]?.Pattern?.RawBounds || patterns.inventory.changeGear.effects[e].$patterns[0].rawBounds;
 			return macroService.ClonePattern(patterns.inventory.changeGear.effects[e], {
 				PathSuffix: `_x${xOffSet}`,
-				RawBounds: {
-					X: (effectRawBounds.X ?? effectRawBounds.x) + xOffSet,
-					Y: effectRawBounds.Y ?? effectRawBounds.y,
-					Width: effectRawBounds.Width ?? effectRawBounds.width,
-					Height: effectRawBounds.Height ?? effectRawBounds.height
-				}
+				Offset: { X: xOffSet }
 			});
 		});
 	const elementResultPattern = macroService.PollPattern(elementEffectPatterns);
