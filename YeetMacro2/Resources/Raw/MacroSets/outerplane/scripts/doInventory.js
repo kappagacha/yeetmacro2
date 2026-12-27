@@ -105,7 +105,7 @@ function equipSingularityGear() {
 	};
 
 	const battleTypeToCount = { defender: 0, striker: 0, ranger: 0, mage: 0, healer: 0 };
-
+	const battleTypeToChaosGearPreset = { defender: 'CG DEF', striker: 'CG STR', ranger: 'CG RAN', mage: 'CG MAG', healer: 'CG HLR' };
 	applyTeamConfiguration(team, { skipApplyPreset: true, skipSetChainOrder: true });
 	for (let [location, prefferedGear] of Object.entries(locationToPrefferedGear)) {
 		if (location === 'damageStat') continue;
@@ -128,6 +128,9 @@ function equipSingularityGear() {
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
+
+		const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
+		applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
 
 		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
