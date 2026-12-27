@@ -23,8 +23,7 @@ function doInventory(type = '') {
 }
 
 function processSingularityGear() {
-	//const gearTypes = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
-	const gearTypes = ['accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
+	const gearTypes = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
 	for (let gearType of gearTypes) {
 		const statsForGearType = [];
 
@@ -93,9 +92,9 @@ function equipSingularityGear() {
 	const waterTeam = {
 		damageStat: 'attack',
 		left: { name: 'primine', focusStat: 'health', armorSet: 'speed' },	// armorSet not supported yet
-		top: { name: 'lambda', focusStat: 'attack', armorSet: 'lifesteal' },
+		top: { name: 'summerRegina', focusStat: 'attack', armorSet: 'lifesteal' },
 		right: { name: 'aisla', focusStat: 'defense', armorSet: 'defense' },	//armorSet not supported yet
-		bottom: { name: 'summerRegina', focusStat: 'attack', armorSet: 'lifesteal' },
+		bottom: { name: 'tamara', focusStat: 'attack', armorSet: 'lifesteal' },
 	};
 	const bossTypeToTeam = {
 		//earth: fireTeam,
@@ -1150,26 +1149,38 @@ function getSingularityStats(changeGearMode) {
 	});
 	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defence', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 	const gearType = macroService.PollPattern(itemTypePatterns).Path?.split(/[._]/).at(-2);
-	const primary1RawBounds = patterns.inventory.item.stat2.primary1?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary1.$patterns[0].rawBounds;
-	const primary1CalcOffsetType = patterns.inventory.item.stat2.primary1?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary1.$patterns[0].offsetCalcType;
-	const primary1CloneOpts = {
-		PathSuffix: '_primary1',
-		OffsetCalcType: primary1CalcOffsetType,
-		RawBounds: {
-			X: (primary1RawBounds.X ?? primary1RawBounds.x) + xOffSet,
-			Y: primary1RawBounds.Y ?? primary1RawBounds.y,
-			Width: primary1RawBounds.Width ?? primary1RawBounds.width,
-			Height: primary1RawBounds.Height ?? primary1RawBounds.height
-		}
-	};
-
-	// if weapon
-	const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
+	
 	let focusStat, armorSet, battleType;
 
 	if (gearType === 'weapon') {
-		focusStat = macroService.PollPattern(primary1Patterns).Path?.split(/[._]/).at(-2);
+		const primary2RawBounds = patterns.inventory.item.stat2.primary2?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary2.$patterns[0].rawBounds;
+		const primary2CalcOffsetType = patterns.inventory.item.stat2.primary2?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary2.$patterns[0].offsetCalcType;
+		const primary2CloneOpts = {
+			PathSuffix: '_primary2',
+			OffsetCalcType: primary2CalcOffsetType,
+			RawBounds: {
+				X: (primary2RawBounds.X ?? primary2RawBounds.x) + xOffSet,
+				Y: primary2RawBounds.Y ?? primary2RawBounds.y,
+				Width: primary2RawBounds.Width ?? primary2RawBounds.width,
+				Height: primary2RawBounds.Height ?? primary2RawBounds.height
+			}
+		};
+		const primary2Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary2CloneOpts));
+		focusStat = macroService.PollPattern(primary2Patterns).Path?.split(/[._]/).at(-2);
 	} else if (gearType === 'accessory') {
+		const primary1RawBounds = patterns.inventory.item.stat2.primary1?.Pattern?.RawBounds || patterns.inventory.item.stat2.primary1.$patterns[0].rawBounds;
+		const primary1CalcOffsetType = patterns.inventory.item.stat2.primary1?.Pattern?.OffsetCalcType ?? patterns.inventory.item.stat2.primary1.$patterns[0].offsetCalcType;
+		const primary1CloneOpts = {
+			PathSuffix: '_primary1',
+			OffsetCalcType: primary1CalcOffsetType,
+			RawBounds: {
+				X: (primary1RawBounds.X ?? primary1RawBounds.x) + xOffSet,
+				Y: primary1RawBounds.Y ?? primary1RawBounds.y,
+				Width: primary1RawBounds.Width ?? primary1RawBounds.width,
+				Height: primary1RawBounds.Height ?? primary1RawBounds.height
+			}
+		};
+		const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
 		const primary1Stat = macroService.PollPattern(primary1Patterns).Path?.split(/[._]/).at(-2);
 		if (['health', 'attack', 'defence'].includes(primary1Stat)) {
 			focusStat = primary1Stat;
@@ -1218,7 +1229,7 @@ function getSingularityStats(changeGearMode) {
 		const focusStatTypePatterns = ['health', 'attack', 'defence'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 		const focusStatCloneOpts = {
 			PathSuffix: '_focusStat',
-			OffsetCalcType: 'DockRight',
+			OffsetCalcType: 'None',
 			RawBounds: {
 				X: (gearStatsRawBounds.X ?? gearStatsRawBounds.x) + xOffSet,
 				Y: gearStatsRawBounds.Y ?? gearStatsRawBounds.y,
