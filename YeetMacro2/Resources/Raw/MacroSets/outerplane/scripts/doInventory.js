@@ -69,7 +69,8 @@ function equipSingularityGear() {
 		dark: 'light'
 	};
 
-	const bossType = 'fire';
+	const isCustomTeam = settings.doInventory.singularity.isCustomTeam.IsEnabled;
+	const bossType = settings.doInventory.singularity.bossType.Value;
 	const singularityWeapons = JSON.parse(settings.doInventory.singularity.weapon.Value);
 	const singularityAccessories = JSON.parse(settings.doInventory.singularity.accessory.Value);
 	const singularityHelmet = JSON.parse(settings.doInventory.singularity.helmet.Value);
@@ -82,12 +83,19 @@ function equipSingularityGear() {
 		gloves: singularityGloves,
 		boots: singularityBoots
 	};
+	const customTeam = {
+		damageStat: settings.doInventory.singularity.isCustomTeam.damageStat.Value,
+		left: { focusStat: settings.doInventory.singularity.isCustomTeam.left.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.left.armorSet.Value },
+		top: { focusStat: settings.doInventory.singularity.isCustomTeam.top.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.top.armorSet.Value },
+		right: { focusStat: settings.doInventory.singularity.isCustomTeam.right.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.right.armorSet.Value },
+		bottom: { focusStat: settings.doInventory.singularity.isCustomTeam.bottom.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.bottom.armorSet.Value },
+	};
 	const waterTeam = {
 		damageStat: 'attack',
 		left: { name: 'primine', focusStat: 'health', armorSet: 'speed' },	// armorSet not supported yet
 		top: { name: 'lambda', focusStat: 'attack', armorSet: 'lifesteal' },
 		right: { name: 'aisla', focusStat: 'defense', armorSet: 'defense' },	//armorSet not supported yet
-		bottom: { name: 'regina', focusStat: 'attack', armorSet: 'lifesteal' },
+		bottom: { name: 'summerRegina', focusStat: 'attack', armorSet: 'lifesteal' },
 	};
 	const bossTypeToTeam = {
 		//earth: fireTeam,
@@ -96,19 +104,24 @@ function equipSingularityGear() {
 		//light: darkTeam,
 		//dark: lightTeam
 	};
-	const team = bossTypeToTeam[bossType];
+	const team = isCustomTeam ? customTeam : bossTypeToTeam[bossType];
 	const locationToTalismanStat = {
 		left: team.damageStat,
 		top: 'critDmg',
 		right: 'dmgReduction',
 		bottom: 'dmgIncrease',
 	};
+	Object.values(team).forEach(x => x.element = elementToWeakness[bossType]);
 
 	const battleTypeToCount = { defender: 0, striker: 0, ranger: 0, mage: 0, healer: 0 };
 	const battleTypeToChaosGearPreset = { defender: 'CG DEF', striker: 'CG STR', ranger: 'CG RAN', mage: 'CG MAG', healer: 'CG HLR' };
-	applyTeamConfiguration(team, { skipApplyPreset: true, skipSetChainOrder: true });
-	for (let [location, prefferedGear] of Object.entries(locationToPrefferedGear)) {
+	if (!isCustomTeam) applyTeamConfiguration(team, { skipApplyPreset: true, skipSetChainOrder: true });
+	for (let [location, config] of Object.entries(team)) {
 		if (location === 'damageStat') continue;
+
+		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam.top.IsEnabled) {
+			continue;
+		}
 
 		macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
 
@@ -116,6 +129,7 @@ function equipSingularityGear() {
 		const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'].map(el => patterns.battle.teamFormation.battleTypes2[el]);
 		const battleTypeResult = macroService.PollPattern(battleTypes);
 		const battleType = battleTypeResult.Path?.split('.').pop();
+		config.battleType = battleType;
 
 		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
 			applyPresetFromLocation(location, { presetOverride: { [location]: '<HLR<SPD<HLT' } });
@@ -132,19 +146,20 @@ function equipSingularityGear() {
 		if (battleTypeToCount[battleType] < 1) {
 			const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
 			applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
+			macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
 		}
 		
 		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
 
 		// weapon
-		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: prefferedGear.battleType, focusStat: prefferedGear.focusStat, element: prefferedGear.element });
+		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const weapon = singularityWeapons[weaponIdx];
 		equipWeapon(weapon);
 		singularityWeapons.splice(weaponIdx, 1);	// remove from pool
 
 		// accessory
-		const accessoryIdx = findBestAccessory(singularityAccessories, { battleType: prefferedGear.battleType, focusStat: prefferedGear.focusStat, element: prefferedGear.element });
+		const accessoryIdx = findBestAccessory(singularityAccessories, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const accessory = singularityAccessories[accessoryIdx];
 		equipAccessory(accessory);
 		singularityAccessories.splice(accessoryIdx, 1);	// remove from pol
@@ -154,7 +169,7 @@ function equipSingularityGear() {
 		equipTalisman(talismanStat);
 
 		// armor
-		const gearCombo = findOptimalArmorCombination(singularityArmor, prefferedGear);
+		const gearCombo = findOptimalArmorCombination(singularityArmor, config);
 		equipGearCombo(singularityArmor, gearCombo);
 
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });

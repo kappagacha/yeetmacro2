@@ -1285,8 +1285,8 @@
         "equipSingularityGear"
       ],
       "$tags": [],
-      "$defaultValue": "lock",
-      "$value": "lock",
+      "$defaultValue": "equipSingularityGear",
+      "$value": "equipSingularityGear",
       "$position": 0,
       "$name": "type",
       "$path": "doInventory.type"
@@ -1366,6 +1366,224 @@
         "$position": 0,
         "$name": "boots",
         "$path": "doInventory.singularity.boots"
+      },
+      "bossType": {
+        "$type": "option",
+        "$options": [
+          "fire",
+          "earth",
+          "water",
+          "light",
+          "dark"
+        ],
+        "$tags": [],
+        "$defaultValue": "fire",
+        "$value": "fire",
+        "$position": 0,
+        "$name": "bossType",
+        "$path": "doInventory.singularity.bossType"
+      },
+      "isCustomTeam": {
+        "$type": "enabledParent",
+        "$tags": [],
+        "$isEnabled": true,
+        "$position": 0,
+        "$name": "isCustomTeam",
+        "$path": "doInventory.singularity.isCustomTeam",
+        "damageStat": {
+          "$type": "option",
+          "$options": [
+            "attack",
+            "health",
+            "defense"
+          ],
+          "$tags": [],
+          "$defaultValue": "attack",
+          "$value": "attack",
+          "$position": 0,
+          "$name": "damageStat",
+          "$path": "doInventory.singularity.isCustomTeam.damageStat"
+        },
+        "left": {
+          "$type": "enabledParent",
+          "$tags": [],
+          "$isEnabled": true,
+          "$position": 1,
+          "$name": "left",
+          "$path": "doInventory.singularity.isCustomTeam.left",
+          "usePreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "usePreset",
+            "$path": "doInventory.singularity.isCustomTeam.left.usePreset"
+          },
+          "focusStat": {
+            "$type": "option",
+            "$options": [
+              "attack",
+              "health",
+              "defense"
+            ],
+            "$tags": [],
+            "$defaultValue": "attack",
+            "$value": "attack",
+            "$position": 0,
+            "$name": "focusStat",
+            "$path": "doInventory.singularity.isCustomTeam.left.focusStat"
+          },
+          "armorSet": {
+            "$type": "option",
+            "$options": [
+              "lifesteal",
+              "counterattack",
+              "criticalStrike"
+            ],
+            "$tags": [],
+            "$defaultValue": "lifesteal",
+            "$value": "lifesteal",
+            "$position": 0,
+            "$name": "armorSet",
+            "$path": "doInventory.singularity.isCustomTeam.left.armorSet"
+          }
+        },
+        "top": {
+          "$type": "enabledParent",
+          "$tags": [],
+          "$isEnabled": true,
+          "$position": 2,
+          "$name": "top",
+          "$path": "doInventory.singularity.isCustomTeam.top",
+          "usePreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "usePreset",
+            "$path": "doInventory.singularity.isCustomTeam.top.usePreset"
+          },
+          "focusStat": {
+            "$type": "option",
+            "$options": [
+              "attack",
+              "health",
+              "defense"
+            ],
+            "$tags": [],
+            "$defaultValue": "attack",
+            "$value": "attack",
+            "$position": 0,
+            "$name": "focusStat",
+            "$path": "doInventory.singularity.isCustomTeam.top.focusStat"
+          },
+          "armorSet": {
+            "$type": "option",
+            "$options": [
+              "lifesteal",
+              "counterattack",
+              "criticalStrike"
+            ],
+            "$tags": [],
+            "$defaultValue": "lifesteal",
+            "$value": "lifesteal",
+            "$position": 0,
+            "$name": "armorSet",
+            "$path": "doInventory.singularity.isCustomTeam.top.armorSet"
+          }
+        },
+        "right": {
+          "$type": "enabledParent",
+          "$tags": [],
+          "$isEnabled": true,
+          "$position": 3,
+          "$name": "right",
+          "$path": "doInventory.singularity.isCustomTeam.right",
+          "usePreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "usePreset",
+            "$path": "doInventory.singularity.isCustomTeam.right.usePreset"
+          },
+          "focusStat": {
+            "$type": "option",
+            "$options": [
+              "attack",
+              "health",
+              "defense"
+            ],
+            "$tags": [],
+            "$defaultValue": "attack",
+            "$value": "attack",
+            "$position": 0,
+            "$name": "focusStat",
+            "$path": "doInventory.singularity.isCustomTeam.right.focusStat"
+          },
+          "armorSet": {
+            "$type": "option",
+            "$options": [
+              "lifesteal",
+              "counterattack",
+              "criticalStrike"
+            ],
+            "$tags": [],
+            "$defaultValue": "lifesteal",
+            "$value": "lifesteal",
+            "$position": 0,
+            "$name": "armorSet",
+            "$path": "doInventory.singularity.isCustomTeam.right.armorSet"
+          }
+        },
+        "bottom": {
+          "$type": "enabledParent",
+          "$tags": [],
+          "$isEnabled": true,
+          "$position": 4,
+          "$name": "bottom",
+          "$path": "doInventory.singularity.isCustomTeam.bottom",
+          "usePreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "usePreset",
+            "$path": "doInventory.singularity.isCustomTeam.bottom.usePreset"
+          },
+          "focusStat": {
+            "$type": "option",
+            "$options": [
+              "attack",
+              "health",
+              "defense"
+            ],
+            "$tags": [],
+            "$defaultValue": "attack",
+            "$value": "attack",
+            "$position": 0,
+            "$name": "focusStat",
+            "$path": "doInventory.singularity.isCustomTeam.bottom.focusStat"
+          },
+          "armorSet": {
+            "$type": "option",
+            "$options": [
+              "lifesteal",
+              "counterattack",
+              "criticalStrike"
+            ],
+            "$tags": [],
+            "$defaultValue": "lifesteal",
+            "$value": "lifesteal",
+            "$position": 0,
+            "$name": "armorSet",
+            "$path": "doInventory.singularity.isCustomTeam.bottom.armorSet"
+          }
+        }
       }
     }
   },
@@ -1666,7 +1884,7 @@
         "$type": "timestamp",
         "$tags": [],
         "$defaultValue": "0001-01-01T00:00:00+00:00",
-        "$value": "2026-12-20T23:51:27.742+00:00",
+        "$value": "2026-12-08T17:53:08.715+00:00",
         "$position": 0,
         "$name": "lastRun",
         "$path": "doArena.standard.lastRun"
@@ -1692,7 +1910,7 @@
       "$type": "timestamp",
       "$tags": [],
       "$defaultValue": "0001-01-01T00:00:00+00:00",
-      "$value": "2026-12-20T23:39:29.337+00:00",
+      "$value": "2026-12-08T17:47:43.963+00:00",
       "$position": 0,
       "$name": "lastRun",
       "$path": "doFriends.lastRun"
@@ -1716,8 +1934,8 @@
         "dimensionalSingularity"
       ],
       "$tags": [],
-      "$defaultValue": "weeklies",
-      "$value": "weeklies",
+      "$defaultValue": "dimensionalSingularity",
+      "$value": "dimensionalSingularity",
       "$position": 0,
       "$name": "type",
       "$path": "doWeeklies.type"

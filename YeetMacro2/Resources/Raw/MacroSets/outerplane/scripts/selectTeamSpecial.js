@@ -369,7 +369,7 @@ function applyTeamConfiguration(team, opts = { chainOrderOpts: {} }) {
 		midnightRushSkadi: { element: 'fire', battleType: 'striker' },
 		heatwaveCopDelta: { element: 'earth', battleType: 'ranger' },
 		primine: { element: 'water', battleType: 'healer' },
-		lambda: { element: 'water', battleType: 'ranger' },
+		lambda: { element: 'water', battleType: 'mage' },
 		anarky: { element: 'light', battleType: 'defender' },
 		aisla: { element: 'water', battleType: 'defender' },
 	};
@@ -388,6 +388,8 @@ function applyTeamConfiguration(team, opts = { chainOrderOpts: {} }) {
 	const presetOverride = {};
 
 	for ([location, character] of Object.entries(team)) {
+		if (!['left', 'top', 'right', 'bottom'].includes(location)) continue;
+
 		const isOccupied = macroService.FindPattern(patterns.battle.teamFormation[location].occupied).IsSuccess;
 		if (!character && isOccupied) {
 			macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, PredicatePattern: patterns.battle.teamFormation[location].remove, PrimaryClickInversePredicatePattern: patterns.battle.teamFormation[location].remove });

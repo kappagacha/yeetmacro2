@@ -103,7 +103,7 @@ function applyPresetFromLocation(location, opts = {}) {
 		targetPreset = findTargetPreset(presetRegex, presetNameList);
 		swipeCount++;
 
-		if (macroService.IsRunning && swipeCount === 5) {
+		if (macroService.IsRunning && swipeCount === 7) {
 			throw presetNameList;
 			//throw new Error(`Could not find preset regex: ${presetRegex}`)
 		}
