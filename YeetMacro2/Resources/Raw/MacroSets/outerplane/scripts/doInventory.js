@@ -129,9 +129,11 @@ function equipSingularityGear() {
 			continue;
 		}
 
-		const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
-		applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
-
+		if (battleTypeToCount[battleType] < 1) {
+			const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
+			applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
+		}
+		
 		macroService.PollPattern(patterns.battle.manageHeroes, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear });
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
 
@@ -153,12 +155,11 @@ function equipSingularityGear() {
 
 		// armor
 		const gearCombo = findOptimalArmorCombination(singularityArmor, prefferedGear);
-
 		equipGearCombo(singularityArmor, gearCombo);
 
-		// TODO: chaos gear
-
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
+
+		battleTypeToCount[battleTypes]++;
 	}
 }
 
