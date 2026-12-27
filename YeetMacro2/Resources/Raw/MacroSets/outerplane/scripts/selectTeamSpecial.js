@@ -302,10 +302,10 @@ function selectTeamTower() {
 		idealTeam.bottom = { name: 'roxie' };
 	}
 
-	applyTeamConfiguration(idealTeam, chainOrderOpts);
+	applyTeamConfiguration(idealTeam, { chainOrderOpts });
 }
 
-function applyTeamConfiguration(team, chainOrderOpts = {}) {
+function applyTeamConfiguration(team, opts = { chainOrderOpts: {} }) {
 	const topLeft = macroService.GetTopLeft();
 
 	// Shared character filter
@@ -368,6 +368,10 @@ function applyTeamConfiguration(team, chainOrderOpts = {}) {
 		gnosisDomine: { element: 'dark', battleType: 'mage' },
 		midnightRushSkadi: { element: 'fire', battleType: 'striker' },
 		heatwaveCopDelta: { element: 'earth', battleType: 'ranger' },
+		primine: { element: 'water', battleType: 'healer' },
+		lambda: { element: 'water', battleType: 'ranger' },
+		anarky: { element: 'light', battleType: 'defender' },
+		aisla: { element: 'water', battleType: 'defender' },
 	};
 
 	const locationToCharacterCloneOpts = {
@@ -432,6 +436,6 @@ function applyTeamConfiguration(team, chainOrderOpts = {}) {
 		}
 	}
 
-	applyPreset(undefined, { presetOverride });
-	setChainOrder(chainOrderOpts);
+	if (!opts.skipApplyPreset) applyPreset(undefined, { presetOverride });
+	if (!opts.skipSetChainOrder) setChainOrder(opts.chainOrderOpts);
 }

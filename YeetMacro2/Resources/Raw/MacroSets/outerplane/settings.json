@@ -1285,8 +1285,8 @@
         "equipSingularityGear"
       ],
       "$tags": [],
-      "$defaultValue": "equipSingularityGear",
-      "$value": "equipSingularityGear",
+      "$defaultValue": "lock",
+      "$value": "lock",
       "$position": 0,
       "$name": "type",
       "$path": "doInventory.type"
@@ -1666,7 +1666,7 @@
         "$type": "timestamp",
         "$tags": [],
         "$defaultValue": "0001-01-01T00:00:00+00:00",
-        "$value": "2026-12-08T17:53:08.715+00:00",
+        "$value": "2026-12-20T23:51:27.742+00:00",
         "$position": 0,
         "$name": "lastRun",
         "$path": "doArena.standard.lastRun"
@@ -1692,7 +1692,7 @@
       "$type": "timestamp",
       "$tags": [],
       "$defaultValue": "0001-01-01T00:00:00+00:00",
-      "$value": "2026-12-08T17:47:43.963+00:00",
+      "$value": "2026-12-20T23:39:29.337+00:00",
       "$position": 0,
       "$name": "lastRun",
       "$path": "doFriends.lastRun"
@@ -1716,8 +1716,8 @@
         "dimensionalSingularity"
       ],
       "$tags": [],
-      "$defaultValue": "dimensionalSingularity",
-      "$value": "dimensionalSingularity",
+      "$defaultValue": "weeklies",
+      "$value": "weeklies",
       "$position": 0,
       "$name": "type",
       "$path": "doWeeklies.type"

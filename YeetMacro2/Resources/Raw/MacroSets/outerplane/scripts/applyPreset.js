@@ -17,10 +17,7 @@ function applyPreset(teamSlot, opts = {}) {
 		return;
 	}
 	
-	const locationToDelimiter = { left: '[<(]', top: '\\*', right: '[>)]', bottom: '=' };
-	const battleTypeToAbbreviation = { defender: 'DEF', striker: 'STR', ranger: 'RAN', mage: 'MAG', 'healer': 'HLR' };
-
-	for (let [location, delimiter] of Object.entries(locationToDelimiter)) {
+	for (let location of ['left', 'top', 'right', 'bottom']) {
 		if (!macroService.FindPattern(patterns.battle.teamFormation[location].occupied).IsSuccess) {
 			continue;
 		}
@@ -33,72 +30,8 @@ function applyPreset(teamSlot, opts = {}) {
 		}
 
 		macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
-		const unitTitleAndName = macroService.FindText(patterns.battle.teamFormation.unitTitleAndName);
-		const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'].map(el => patterns.battle.teamFormation.battleTypes2[el]);
-		const battleTypeResult = macroService.PollPattern(battleTypes);
-		const battleType = battleTypeResult.Path?.split('.').pop();
-		const battleTypeAbbreviation = battleTypeToAbbreviation[battleType];
-		let gearSet = "..."
-		let primaryStat = "..."
-		if (unitTitleAndName.match(/The.*?Memorizer.*?C[ad]\s*?ren/ism) || unitTitleAndName.match(/Blazing.*?Fighter.*?Kano/ism) ||
-			unitTitleAndName.match(/Honorable.*?Knight/ism) || unitTitleAndName.match(/Gnosis.*?Domine.*/ism)) {
-			primaryStat = 'DEF';
-			delimiter = '#';
-		} else if (unitTitleAndName.match(/Self.*?Del/ism) || unitTitleAndName.match(/Ruin.*?T[uoa]m[uoa]m[ao]/ism) ||
-			unitTitleAndName.match(/Gnosis.*?Vie[lI][lI][aq].*/ism) || unitTitleAndName.match(/.*?Rush.*/ism)) {
-			primaryStat = 'HLT';
-			delimiter = '#';
-		}
 
-		let strRegex = `\\s?${delimiter}\\s?${battleTypeAbbreviation}\\s?${delimiter}\\s?${gearSet}\\s?${delimiter}\\s?${primaryStat}\\s?`;
-
-		if (unitTitleAndName.match(/Gnosis.*Ne[lI][lI]/ism)) {
-			strRegex = '#GN.*NELLA#';
-		} else if (unitTitleAndName.match(/Eter.*T[uoa]m[uoa]m[ao]/ism)) {
-			strRegex = '#TAMAMOE#';
-		}
-
-		if (opts.presetOverride?.[location]) strRegex = opts.presetOverride[location];
-
-		const presetRegex = new RegExp(strRegex);
-		const currentPreset = macroService.FindText(patterns.battle.teamFormation.preset.current);
-		//logger.info(unitTitleAndName.replace(/\n/g, ' '));
-		logger.info(`regex: ${presetRegex}    ||   currentPreset: ${currentPreset}`);
-		if (currentPreset.match(presetRegex)) {
-			macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60, Y: 50 }, PredicatePattern: patterns.general.back });
-			continue;
-		}
-
-		macroService.PollPattern(patterns.battle.teamFormation.preset, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
-		
-		if (currentPreset.toLowerCase() !== 'unused') {
-			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-			sleep(1_000);
-			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-			sleep(1_000);
-			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-			sleep(1_000);
-		}
-
-		const presetNameList = [];
-		let targetPreset = findTargetPreset(presetRegex, presetNameList);
-		let swipeCount = 0;
-		while (macroService.IsRunning && !targetPreset) {
-			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeDown);
-			sleep(1_000);
-			targetPreset = findTargetPreset(presetRegex, presetNameList);
-			swipeCount++;
-
-			if (macroService.IsRunning && swipeCount === 5) {
-				throw presetNameList;
-				//throw new Error(`Could not find preset regex: ${presetRegex}`)
-			}
-		}
-
-		macroService.PollPoint(targetPreset.point, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.ok });
-		macroService.PollPattern(patterns.battle.teamFormation.preset.ok, { DoClick: true, ClickPattern: patterns.battle.teamFormation.preset.ok2, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
-
-		macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60 }, PredicatePattern: patterns.general.back });
+		applyPresetFromLocation(location, opts);
 	}
 	
 	macroService.IsRunning && (settings.applyPreset.lastApplied.Value = teamSlot);
@@ -106,6 +39,80 @@ function applyPreset(teamSlot, opts = {}) {
 	if (!teamSlot) {
 		setChainOrder();
 	}
+}
+
+function applyPresetFromLocation(location, opts = {}) {
+	const locationToDelimiter = { left: '[<(]', top: '\\*', right: '[>)]', bottom: '=' };
+	const delimiter = locationToDelimiter[location];
+	const battleTypeToAbbreviation = { defender: 'DEF', striker: 'STR', ranger: 'RAN', mage: 'MAG', 'healer': 'HLR' };
+	const unitTitleAndName = macroService.FindText(patterns.battle.teamFormation.unitTitleAndName);
+	const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'].map(el => patterns.battle.teamFormation.battleTypes2[el]);
+	const battleTypeResult = macroService.PollPattern(battleTypes);
+	const battleType = battleTypeResult.Path?.split('.').pop();
+	const battleTypeAbbreviation = battleTypeToAbbreviation[battleType];
+	let gearSet = "..."
+	let primaryStat = "..."
+	if (unitTitleAndName.match(/The.*?Memorizer.*?C[ad]\s*?ren/ism) || unitTitleAndName.match(/Blazing.*?Fighter.*?Kano/ism) ||
+		unitTitleAndName.match(/Honorable.*?Knight/ism) || unitTitleAndName.match(/Gnosis.*?Domine.*/ism)) {
+		primaryStat = 'DEF';
+		delimiter = '#';
+	} else if (unitTitleAndName.match(/Self.*?Del/ism) || unitTitleAndName.match(/Ruin.*?T[uoa]m[uoa]m[ao]/ism) ||
+		unitTitleAndName.match(/Gnosis.*?Vie[lI][lI][aq].*/ism) || unitTitleAndName.match(/.*?Rush.*/ism)) {
+		primaryStat = 'HLT';
+		delimiter = '#';
+	} else if (unitTitleAndName.match(/Self.*?Made.*?Chair/ism) || unitTitleAndName.match(/Back.*?alley.*?Vinci/ism)) {
+		primaryStat = 'DEF';
+	}
+
+	let strRegex = `\\s?${delimiter}\\s?${battleTypeAbbreviation}\\s?${delimiter}\\s?${gearSet}\\s?${delimiter}\\s?${primaryStat}\\s?`;
+
+	if (unitTitleAndName.match(/Gnosis.*Ne[lI][lI]/ism)) {
+		strRegex = '#GN.*NELLA#';
+	} else if (unitTitleAndName.match(/Eter.*T[uoa]m[uoa]m[ao]/ism)) {
+		strRegex = '#TAMAMOE#';
+	}
+
+	if (opts.presetOverride?.[location]) strRegex = opts.presetOverride[location];
+
+	const presetRegex = new RegExp(strRegex);
+	const currentPreset = macroService.FindText(patterns.battle.teamFormation.preset.current);
+	//logger.info(unitTitleAndName.replace(/\n/g, ' '));
+	logger.info(`regex: ${presetRegex}    ||   currentPreset: ${currentPreset}`);
+	if (currentPreset.match(presetRegex)) {
+		macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60, Y: 50 }, PredicatePattern: patterns.general.back });
+		return;
+	}
+
+	macroService.PollPattern(patterns.battle.teamFormation.preset, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
+
+	if (currentPreset.toLowerCase() !== 'unused') {
+		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
+		sleep(1_000);
+		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
+		sleep(1_000);
+		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
+		sleep(1_000);
+	}
+
+	const presetNameList = [];
+	let targetPreset = findTargetPreset(presetRegex, presetNameList);
+	let swipeCount = 0;
+	while (macroService.IsRunning && !targetPreset) {
+		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeDown);
+		sleep(1_000);
+		targetPreset = findTargetPreset(presetRegex, presetNameList);
+		swipeCount++;
+
+		if (macroService.IsRunning && swipeCount === 5) {
+			throw presetNameList;
+			//throw new Error(`Could not find preset regex: ${presetRegex}`)
+		}
+	}
+
+	macroService.PollPoint(targetPreset.point, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.ok });
+	macroService.PollPattern(patterns.battle.teamFormation.preset.ok, { DoClick: true, ClickPattern: patterns.battle.teamFormation.preset.ok2, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
+
+	macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60 }, PredicatePattern: patterns.general.back });
 }
 
 function findTargetPreset(presetRegex, presetNameList) {
