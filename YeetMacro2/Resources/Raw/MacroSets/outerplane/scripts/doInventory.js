@@ -693,8 +693,12 @@ function findBestWeapon(weaponList, opts = {}) {
 	let idx = weaponList.findIndex(w => w.battleType === opts.battleType && w.focusStat === opts.focusStat && w.element === opts.element);
 	if (idx !== -1) return idx;
 
+	// matching focusStat and element is noElement
+	idx = weaponList.findIndex(w => w.battleType === opts.battleType && w.focusStat === opts.focusStat && w.element === 'noElement');
+	if (idx !== -1) return idx;
+
 	// matching focusStat
-	idx = weaponList.findIndex(w => w.battleType === opts.battleType && w.focusStat === opts.focusStat && w.element === opts.element);
+	idx = weaponList.findIndex(w => w.battleType === opts.battleType && w.focusStat === opts.focusStat);
 	if (idx !== -1) return idx;
 
 	// just take whatever
@@ -709,6 +713,10 @@ function findBestAccessory(accessoryList, opts = {}) {
 
 	// best case scenario: matching focusStat and element
 	let idx = accessoryList.findIndex(a => a.battleType === opts.battleType && a.focusStat === opts.focusStat && a.element === opts.element);
+	if (idx !== -1) return idx;
+
+	// matching focusStat and element is noElement
+	idx = accessoryList.findIndex(a => a.battleType === opts.battleType && a.focusStat === opts.focusStat && a.element === 'noElement');
 	if (idx !== -1) return idx;
 
 	// matching focusStat
