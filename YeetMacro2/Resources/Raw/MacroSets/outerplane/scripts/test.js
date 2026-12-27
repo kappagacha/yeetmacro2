@@ -68,17 +68,19 @@ if (settings.test.type.Value === 'arenaTicketCount') {
 	return { staminaText };
 } else if (settings.test.type.Value === 'applyPreset') {
 	const location = settings.test.applyPreset.location.Value ?? 'top';
-	const teamSlot = settings.test.applyPreset.teamSlot.Value;
+	//const teamSlot = settings.test.applyPreset.teamSlot.Value;
 
-	const locationToPreset = {
-		left: settings.applyPreset[`teamSlot${teamSlot}`].left.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].left.Value,
-		top: settings.applyPreset[`teamSlot${teamSlot}`].top.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].top.Value,
-		right: settings.applyPreset[`teamSlot${teamSlot}`].right.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].right.Value,
-		bottom: settings.applyPreset[`teamSlot${teamSlot}`].bottom.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].bottom.Value,
-	};
+	//const locationToPreset = {
+	//	left: settings.applyPreset[`teamSlot${teamSlot}`].left.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].left.Value,
+	//	top: settings.applyPreset[`teamSlot${teamSlot}`].top.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].top.Value,
+	//	right: settings.applyPreset[`teamSlot${teamSlot}`].right.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].right.Value,
+	//	bottom: settings.applyPreset[`teamSlot${teamSlot}`].bottom.IsEnabled && settings.applyPreset[`teamSlot${teamSlot}`].bottom.Value,
+	//};
 
-	const preset = locationToPreset[location];
-	const presetRegex = new RegExp(preset.replace(/ /g, '\\s*').replace(/1/g, '[1T]'));
+	//const preset = locationToPreset[location];
+	//const presetRegex = new RegExp(preset.replace(/ /g, '\\s*').replace(/1/g, '[1T]'));
+
+	const preset = 'test';
 
 	if (macroService.FindPattern(patterns.battle.teamFormation[location].remove).IsSuccess) {
 		macroService.PollPattern(patterns.battle.teamFormation[location].remove, { DoClick: true, ClickOffset: { X: -100 }, InversePredicatePattern: patterns.battle.teamFormation[location].remove });
@@ -99,7 +101,7 @@ if (settings.test.type.Value === 'arenaTicketCount') {
 		};
 	});
 
-	return { preset, presetRegex, presetNames };
+	return { preset, presetNames };
 } else if (settings.test.type.Value === 'explorationOrders') {
 	const cornerResult = macroService.FindPattern(patterns.terminusIsle.explorationOrder.corner, { Limit: 5 });
 	const orderNames = cornerResult.Points.filter(p => p).map(p => {

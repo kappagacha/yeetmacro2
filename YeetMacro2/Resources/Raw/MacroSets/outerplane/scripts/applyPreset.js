@@ -50,15 +50,15 @@ function applyPresetFromLocation(location, opts = {}) {
 	const battleTypeResult = macroService.PollPattern(battleTypes);
 	const battleType = battleTypeResult.Path?.split('.').pop();
 	const battleTypeAbbreviation = battleTypeToAbbreviation[battleType];
-	let gearSet = "..."
-	let primaryStat = "..."
+	let gearSet = "...";
+	let primaryStat = ".{3,4}";		// Sometimes HLT is read as HI-T
 	if (unitTitleAndName.match(/The.*?Memorizer.*?C[ad]\s*?ren/ism) || unitTitleAndName.match(/Blazing.*?Fighter.*?Kano/ism) ||
 		unitTitleAndName.match(/Honorable.*?Knight/ism) || unitTitleAndName.match(/Gnosis.*?Domine.*/ism)) {
 		primaryStat = 'DEF';
 		delimiter = '#';
 	} else if (unitTitleAndName.match(/Self.*?Del/ism) || unitTitleAndName.match(/Ruin.*?T[uoa]m[uoa]m[ao]/ism) ||
 		unitTitleAndName.match(/Gnosis.*?Vie[lI][lI][aq].*/ism) || unitTitleAndName.match(/.*?Rush.*/ism)) {
-		primaryStat = 'HLT';
+		primaryStat = 'H[LI-]+T';
 		delimiter = '#';
 	} else if (unitTitleAndName.match(/Self.*?Made.*?Chair/ism) || unitTitleAndName.match(/Back.*?alley.*?Vinci/ism)) {
 		primaryStat = 'DEF';
@@ -73,6 +73,7 @@ function applyPresetFromLocation(location, opts = {}) {
 	}
 
 	if (opts.presetOverride?.[location]) strRegex = opts.presetOverride[location];
+	//throw { delimiter, gearSet, primaryStat, strRegex };
 
 	const presetRegex = new RegExp(strRegex);
 	const currentPreset = macroService.FindText(patterns.battle.teamFormation.preset.current);
@@ -104,9 +105,12 @@ function applyPresetFromLocation(location, opts = {}) {
 		swipeCount++;
 
 		if (macroService.IsRunning && swipeCount === 7) {
-			throw presetNameList;
-			//throw new Error(`Could not find preset regex: ${presetRegex}`)
+			throw { message: `Could not find preset regex: ${presetRegex}`, presetNameList }
 		}
+	}
+
+	if (!targetPreset) {
+		throw { message: `Could not find preset regex: ${presetRegex}`, presetNameList }
 	}
 
 	macroService.PollPoint(targetPreset.point, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.ok });

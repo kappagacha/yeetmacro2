@@ -30421,10 +30421,10 @@
             "$patterns": [
               {
                 "rawBounds": {
-                  "x": 339.25,
-                  "y": 233.25,
-                  "width": 119.5,
-                  "height": 39
+                  "x": 326.25,
+                  "y": 216.25,
+                  "width": 143.5,
+                  "height": 76.5
                 },
                 "resolution": {
                   "width": 1920,
@@ -30517,10 +30517,10 @@
               },
               {
                 "rawBounds": {
-                  "x": 359.25,
-                  "y": 239.25,
-                  "width": 90.5,
-                  "height": 24.5
+                  "x": 341.25,
+                  "y": 223.25,
+                  "width": 131.5,
+                  "height": 59.5
                 },
                 "resolution": {
                   "width": 1920,
@@ -30655,9 +30655,9 @@
               {
                 "rawBounds": {
                   "x": 335.25,
-                  "y": 228.25,
-                  "width": 135.5,
-                  "height": 47.5
+                  "y": 215.25,
+                  "width": 145.5,
+                  "height": 68.5
                 },
                 "resolution": {
                   "width": 1920,
@@ -30686,10 +30686,10 @@
               },
               {
                 "rawBounds": {
-                  "x": 348.25,
-                  "y": 240.25,
-                  "width": 106.5,
-                  "height": 24.5
+                  "x": 329.25,
+                  "y": 212.25,
+                  "width": 148.5,
+                  "height": 82.5
                 },
                 "resolution": {
                   "width": 1920,
@@ -30727,10 +30727,10 @@
             "$patterns": [
               {
                 "rawBounds": {
-                  "x": 346.25,
-                  "y": 226.25,
-                  "width": 124.5,
-                  "height": 61.5
+                  "x": 340.25,
+                  "y": 218.25,
+                  "width": 155.5,
+                  "height": 71.5
                 },
                 "resolution": {
                   "width": 1920,
@@ -31042,10 +31042,10 @@
             "$patterns": [
               {
                 "rawBounds": {
-                  "x": 357.25,
-                  "y": 222.25,
-                  "width": 94.91928100585938,
-                  "height": 64.5
+                  "x": 331.25,
+                  "y": 210.25,
+                  "width": 163.5,
+                  "height": 83.5
                 },
                 "resolution": {
                   "width": 1920,

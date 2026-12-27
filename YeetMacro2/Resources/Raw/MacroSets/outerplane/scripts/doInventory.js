@@ -133,7 +133,7 @@ function equipSingularityGear() {
 
 		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
 			logger.info(`equipSingularityGear[${location}: apply healer preset`);
-			applyPresetFromLocation(location, { presetOverride: { [location]: '<HLR<SPD<HLT' } });
+			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[<(]\\s?HLR\\s?[<(]\\s?...\\s?[<(]\\s?.{3,4}\\s?' } });
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
