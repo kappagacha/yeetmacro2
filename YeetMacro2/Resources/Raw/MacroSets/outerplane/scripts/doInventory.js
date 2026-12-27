@@ -12,7 +12,7 @@ function doInventory(type = '') {
 		case 'getItemStats':
 			return getItemStats();
 		case 'getSingularityStats':
-			return getSingularityStats();
+			return getSingularityStats(settings.doInventory.getSingularityStats.changeGearMode.Value);
 		case 'processSingularityGear':
 			return processSingularityGear();
 		case 'unequipSingularityGear':
@@ -117,6 +117,7 @@ function equipSingularityGear() {
 	if (!isCustomTeam) applyTeamConfiguration(team, { skipApplyPreset: true, skipSetChainOrder: true });
 	for (let [location, config] of Object.entries(team)) {
 		if (location === 'damageStat') continue;
+		logger.info(`equipSingularityGear[${location}: start`);
 
 		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam.top.IsEnabled) {
 			continue;
@@ -131,18 +132,21 @@ function equipSingularityGear() {
 		config.battleType = battleType;
 
 		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
+			logger.info(`equipSingularityGear[${location}: apply healer preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '<HLR<SPD<HLT' } });
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
 
 		if (battleType === 'defender' && battleTypeToCount[battleType] < 1) {
+			logger.info(`equipSingularityGear[${location}: apply defender preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '>DEF>DEF>DEF' } });
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
 
 		if (battleTypeToCount[battleType] < 1) {
+			logger.info(`equipSingularityGear[${location}: apply chaos gear preset`);
 			const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
 			applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
 			macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
@@ -152,24 +156,37 @@ function equipSingularityGear() {
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
 
 		// weapon
+		logger.info(`equipSingularityGear[${location}: equipping weapon`);
 		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const weapon = singularityWeapons[weaponIdx];
+		throw {
+			targetElemen: config.element,
+			weaponIdx,
+			weapon
+		}
 		equipWeapon(weapon);
 		singularityWeapons.splice(weaponIdx, 1);	// remove from pool
+		logger.info(`equipSingularityGear[${location}: weapon equipped`);
 
 		// accessory
+		logger.info(`equipSingularityGear[${location}: equipping accessory`);
 		const accessoryIdx = findBestAccessory(singularityAccessories, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const accessory = singularityAccessories[accessoryIdx];
 		equipAccessory(accessory);
 		singularityAccessories.splice(accessoryIdx, 1);	// remove from pol
+		logger.info(`equipSingularityGear[${location}: accessory equipped`);
 
 		// talisman
+		logger.info(`equipSingularityGear[${location}: equipping talisman`);
 		const talismanStat = locationToTalismanStat[location];
 		equipTalisman(talismanStat);
+		logger.info(`equipSingularityGear[${location}: talisman equipped`);
 
 		// armor
+		logger.info(`equipSingularityGear[${location}: equipping armor set`);
 		const gearCombo = findOptimalArmorCombination(singularityArmor, config);
 		equipGearCombo(singularityArmor, gearCombo);
+		logger.info(`equipSingularityGear[${location}: armor set equipped`);
 
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
 
@@ -200,12 +217,13 @@ function equipAccessory(targetAccessory) {
 }
 
 function equipGear(targetGear) {
-	// select the gear at the top
+	logger.info('equipGear: start');
+	logger.info('equipGear: selecting top gear');
 	let selectedGearResult = macroService.FindPattern(patterns.inventory.changeGear.corner, { Limit: 4 });
 	const minYPoint = selectedGearResult.Points.reduce((minYPoint, p) => (minYPoint = minYPoint.Y <= p.Y ? minYPoint : p));
 	macroService.PollPoint(minYPoint, { PredicatePattern: patterns.inventory.changeGear.selected });
 
-	// calcualte if equipeed
+	logger.info('equipGear: calculate if equipped');
 	selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
 	let equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
 		OffsetCalcType: 'None',
@@ -225,6 +243,7 @@ function equipGear(targetGear) {
 		g.armorSet == targetGear.armorSet && g.gearType === targetGear.gearType;
 
 	const doEquip = () => {
+		logger.info('equipGear: equipping');
 		const equipResult = macroService.PollPattern([patterns.inventory.changeGear.equip, patterns.inventory.changeGear.change]);
 
 		if (equipResult.Path === 'inventory.changeGear.equip') {
@@ -251,6 +270,7 @@ function equipGear(targetGear) {
 			Height: 50,
 			PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y`
 		});
+		logger.info('equipGear: tapping next gear');
 		macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: selectedPattern });
 		let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
 		equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
@@ -262,6 +282,7 @@ function equipGear(targetGear) {
 			PathSuffix: `_${selectedGearResult.Point.X}x${selectedGearResult.Point.Y}y`
 		});
 		equippedResult = macroService.FindPattern(equippedPattern);
+		logger.info('equipGear: evaluating gear');
 		selectedGear = getSingularityStats(true);
 		searching = equippedResult.IsSuccess || !matchesTarget(selectedGear);
 		if (!searching) doEquip();
@@ -1144,7 +1165,7 @@ function getItemStats() {
 function getSingularityStats(changeGearMode) {
 	const xOffSet = changeGearMode ? 608 : 0;
 	const itemTypePatterns = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'].map(it => {
-		const itemTypeRawBounds = patterns.inventory.item.stat2.type[it]?.Pattern?.RawBounds || patterns.inventory.item.stat2.type[it].rawBounds;
+		const itemTypeRawBounds = patterns.inventory.item.stat2.type[it]?.Pattern?.RawBounds || patterns.inventory.item.stat2.type[it].$patterns[0].rawBounds;
 		return macroService.ClonePattern(patterns.inventory.item.stat2.type[it], {
 			PathSuffix: `_x${xOffSet}`,
 			RawBounds: {
