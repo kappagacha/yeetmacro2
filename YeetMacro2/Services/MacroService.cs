@@ -59,6 +59,7 @@ public class CloneOptions
     public double Scale { get; set; } = 1.0;
     public string Path { get; set; }
     public string PathSuffix { get; set; }
+    public Point Offset { get; set; }
     public Rect RawBounds { get; set; }
     public Size Resolution { get; set; }
     public OffsetCalcType OffsetCalcType { get; set; } = OffsetCalcType.Default;
@@ -199,6 +200,7 @@ public class MacroService
             if (opts.Y != 0) calcY = opts.Y;
 
             var location = new Point(calcX, calcY);
+            if (opts.Offset != Point.Zero) location = location.Offset(opts.Offset.X, opts.Offset.Y);
 
             pattern.RawBounds = new Rect(location, size);
         }

@@ -165,7 +165,7 @@ public class ScriptService: IScriptService
         {
             _engine.SetValue("error", jex.Error);
             Vibration.Default.Vibrate(100);
-            return _engine.Evaluate("JSON.stringify({ ...error, message: error.message }, null, 2)").AsString();
+            return _engine.Evaluate($"JSON.stringify({{ ...error, message: error.message, trace: `{jex.ToString().Replace('`', '^')}` }}, null, 2).replace(/\\\\n/g, \"\\n\")").AsString();
         }
         catch (Exception ex)
         {
