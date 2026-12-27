@@ -118,7 +118,7 @@ function equipSingularityGear() {
 		const battleType = battleTypeResult.Path?.split('.').pop();
 
 		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
-			applyPresetFromLocation(location, '<HLR<SPD<HLT');
+			applyPresetFromLocation(location, { presetOverride: { [location]: '<HLR<SPD<HLT' } });
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
