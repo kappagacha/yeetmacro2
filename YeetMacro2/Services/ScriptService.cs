@@ -305,7 +305,12 @@ public class JsToDotNetConverter(Engine engine) : DefaultTypeConverter(engine)
         }
         else if (type == typeof(CloneOptions))
         {
+            var dict = value as IDictionary<string, object>;
             var opts = JsonSerializer.Deserialize<CloneOptions>(JsonSerializer.Serialize(value, _jsonOpts), _jsonOpts);
+
+            if (dict.ContainsKey("BoundsPattern"))
+                opts.BoundsPattern = ToOneOfPatternNode(dict["BoundsPattern"]).AsT0;
+
             converted = opts;
             return true;
         }

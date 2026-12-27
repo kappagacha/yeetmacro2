@@ -61,6 +61,7 @@ public class CloneOptions
     public string PathSuffix { get; set; }
     public Point Offset { get; set; }
     public Rect RawBounds { get; set; }
+    public PatternNode BoundsPattern { get; set; }
     public Size Resolution { get; set; }
     public OffsetCalcType OffsetCalcType { get; set; } = OffsetCalcType.Default;
     public BoundsCalcType BoundsCalcType { get; set; } = BoundsCalcType.Default;
@@ -170,6 +171,13 @@ public class MacroService
 
         foreach (var pattern in clone.Patterns)
         {
+            if (opts.BoundsPattern is not null)
+            {
+                pattern.RawBounds = opts.BoundsPattern.Pattern.RawBounds;
+                pattern.OffsetCalcType = opts.BoundsPattern.Pattern.OffsetCalcType;
+                pattern.BoundsCalcType = opts.BoundsPattern.Pattern.BoundsCalcType;
+            }
+
             if (opts.OffsetCalcType != OffsetCalcType.Default) pattern.OffsetCalcType = opts.OffsetCalcType;
             if (opts.BoundsCalcType != BoundsCalcType.Default) pattern.BoundsCalcType = opts.BoundsCalcType;
             if (opts.SwipeDirection != SwipeDirection.Auto) pattern.SwipeDirection = opts.SwipeDirection;
