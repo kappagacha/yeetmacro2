@@ -25,6 +25,8 @@ function doInventory(type = '') {
 function processSingularityGear() {
 	const gearTypes = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
 	for (let gearType of gearTypes) {
+		if (!settings.doInventory.processSingularityGear[gearType].Value) continue;
+
 		const statsForGearType = [];
 
 		// go to gearType
@@ -118,8 +120,11 @@ function equipSingularityGear() {
 	for (let [location, config] of Object.entries(team)) {
 		if (location === 'damageStat') continue;
 		logger.info(`equipSingularityGear[${location}: start`);
+		const resolvedGear = {};
 
-		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam.top.IsEnabled) {
+		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam[location].IsEnabled) {
+			resolvedGear = JSON.parse(settings.doInventory.singularity[`${location}Gear`].Value);
+			removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
 			continue;
 		}
 
@@ -158,17 +163,16 @@ function equipSingularityGear() {
 		// weapon
 		logger.info(`equipSingularityGear[${location}: equipping weapon`);
 		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
-		const weapon = singularityWeapons[weaponIdx];
-		equipWeapon(weapon);
-		singularityWeapons.splice(weaponIdx, 1);	// remove from pool
+		resolvedGear.weapon = singularityWeapons[weaponIdx];
+		equipWeapon(resolvedGear.weapon);
 		logger.info(`equipSingularityGear[${location}: weapon equipped`);
 
 		// accessory
 		logger.info(`equipSingularityGear[${location}: equipping accessory`);
 		const accessoryIdx = findBestAccessory(singularityAccessories, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const accessory = singularityAccessories[accessoryIdx];
-		equipAccessory(accessory);
-		singularityAccessories.splice(accessoryIdx, 1);	// remove from pol
+		resolvedGear.accessory = accessory;
+		equipAccessory(resolvedGear.accessory);
 		logger.info(`equipSingularityGear[${location}: accessory equipped`);
 
 		// talisman
@@ -180,8 +184,14 @@ function equipSingularityGear() {
 		// armor
 		logger.info(`equipSingularityGear[${location}: equipping armor set`);
 		const gearCombo = findOptimalArmorCombination(singularityArmor, config);
+		resolvedGear.armor = gearCombo;
 		equipGearCombo(singularityArmor, gearCombo);
 		logger.info(`equipSingularityGear[${location}: armor set equipped`);
+
+		removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
+
+		// save resolved gear
+		settings.doInventory.singularity[`${location}Gear`] = JSON.stringify(resolvedGear, null, 2);
 
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
 
@@ -192,7 +202,7 @@ function equipSingularityGear() {
 function equipWeapon(targetWeapon) {
 	macroService.PollPattern(patterns.inventory.hero.gear.weapon, { DoClick: true, ClickPattern: patterns.inventory.hero.gear.unequip, PredicatePattern: patterns.inventory.changeGear });
 
-	applyFilterGearSets({ showSingularityGearOnly: true });
+	applyFilterGearSets({ showSingularityGearOnly: true, primaryStat: [targetWeapon.focusStat] });
 	equipGear(targetWeapon);
 
 	// go back to hero screen
@@ -320,19 +330,29 @@ function equipGearCombo(singularityArmor, gearCombo) {
 			lastArmorFilter = targetGear.armorSet;
 		}
 		equipGear(targetGear);
-
-		const matchesTarget = (g) =>
-			g.focusStat === targetGear.focusStat && g.element === targetGear.element &&
-			g.armorSet === targetGear.armorSet && g.gearType === targetGear.gearType;
-		const index = singularityArmor[armorType].findIndex(matchesTarget);
-		if (index === -1) {
-			throw {
-				targetGear,
-				[armorType]: singularityArmor[armorType]
-			};
-		}
-		singularityArmor[armorType].splice(index, 1);
 	}
+}
+
+function removeGearFromPool(resolvedGear, weapons, accessories, armor) {
+	const matchesGear = (g1, g2) =>
+		g1.focusStat === g2.focusStat && g1.element === g2.element &&
+		g1.armorSet === g2.armorSet && g1.gearType === g2.gearType;
+
+	const weaponIdx = weapons.findIndex(w => matchesGear(w, resolvedGear.weapon));
+	if (weaponIdx === -1) throw { message: "Could not find weapon from pool.", weapon: resolvedGear.weapon, pool: weapons };
+	weapons.splice(weaponIdx, 1);	// remove from pool
+
+	const accessoryIdx = accessories.findIndex(a => matchesGear(a, resolvedGear.accessory));
+	if (accessoryIdx === -1) throw { message: "Could not find accessory from pool.", accessory: resolvedGear.accessory, pool: accessories };
+	accessories.splice(accessoryIdx, 1);	// remove from pool
+
+	const armorTypes = ['helmet', 'chestArmor', 'gloves', 'boots'];
+	armorTypes.forEach(at => {
+		const idx = armor[at].findIndex(g => matchesGear(g, resolvedGear.armor[at]));
+		if (idx === -1) throw { message: `Could not find ${at} from pool.`, [at]: resolvedGear.armor[at], pool: armor[at] };
+		
+		armor[at].splice(idx, 1);
+	});
 }
 
 function unequipSingularityGear() {
@@ -395,6 +415,14 @@ function applyFilterGearSets(opts) {
 		macroService.ClickPattern(patterns.inventory.changeGear.filter.clear);
 		sleep(200);
 	}
+
+	if (opts.primaryStat) {
+		macroService.PollPattern(patterns.inventory.changeGear.filter.primartyStat, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.apply2 });
+		for (let set of opts.primaryStat) {
+			macroService.PollPattern(patterns.inventory.changeGear.filter.stat[set], { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.stat[set].selected });
+		}
+	}
+
 	if (opts.showSingularityGearOnly) macroService.PollPattern(patterns.inventory.changeGear.filter.showSingularityGearOnly.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.showSingularityGearOnly.enabled });
 	if (opts.excludeEquippedGear) macroService.PollPattern(patterns.inventory.changeGear.filter.excludeEquippedGear.disabled, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.filter.excludeEquippedGear.enabled });
 
@@ -837,7 +865,7 @@ function validateAndScoreCombination(combination, opts) {
 	}
 
 	if (points < 60) {
-		return { isValid: false, totalPoints: 0 };
+		return { isValid: false, totalPoints: points };
 	}
 
 	return { isValid: true, totalPoints: points };
