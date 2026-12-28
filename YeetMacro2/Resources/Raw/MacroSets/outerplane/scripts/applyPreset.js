@@ -73,7 +73,10 @@ function applyPresetFromLocation(location, opts = {}) {
 	}
 
 	if (opts.presetOverride?.[location]) strRegex = opts.presetOverride[location];
-	//throw { delimiter, gearSet, primaryStat, strRegex };
+
+	//if (location == 'right') {
+	//	throw { delimiter, gearSet, primaryStat, strRegex };
+	//}
 
 	const presetRegex = new RegExp(strRegex);
 	const currentPreset = macroService.FindText(patterns.battle.teamFormation.preset.current);
@@ -105,12 +108,12 @@ function applyPresetFromLocation(location, opts = {}) {
 		swipeCount++;
 
 		if (macroService.IsRunning && swipeCount === 7) {
-			throw { message: `Could not find preset regex: ${presetRegex}`, presetNameList }
+			throw { message: `Could not find preset regex: ${presetRegex}`, strRegex, presetNameList }
 		}
 	}
 
 	if (!targetPreset) {
-		throw { message: `Could not find preset regex: ${presetRegex}`, presetNameList }
+		throw { message: `Could not find preset regex: ${presetRegex}`, strRegex, presetNameList }
 	}
 
 	macroService.PollPoint(targetPreset.point, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.ok });

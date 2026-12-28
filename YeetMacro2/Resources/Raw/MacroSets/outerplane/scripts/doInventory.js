@@ -140,7 +140,7 @@ function equipSingularityGear() {
 
 		if (battleType === 'defender' && battleTypeToCount[battleType] < 1) {
 			logger.info(`equipSingularityGear[${location}: apply defender preset`);
-			applyPresetFromLocation(location, { presetOverride: { [location]: '>DEF>DEF>DEF' } });
+			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[>)]\\s?DEF\\s?[>)]\\s?...\\s?[>)]\\s?DEF\\s?' } });
 			battleTypeToCount[battleTypes]++;
 			continue;
 		}
