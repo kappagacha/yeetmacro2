@@ -62,14 +62,6 @@ function processSingularityGear() {
 }
 
 function equipSingularityGear() {
-	const elementToWeakness = {
-		earth: 'fire',
-		water: 'earth',
-		fire: 'water',
-		light: 'dark',
-		dark: 'light'
-	};
-
 	const isCustomTeam = settings.doInventory.singularity.isCustomTeam.IsEnabled;
 	const bossType = settings.doInventory.singularity.bossType.Value;
 	const singularityWeapons = JSON.parse(settings.doInventory.singularity.weapon.Value);
@@ -112,7 +104,7 @@ function equipSingularityGear() {
 		right: 'dmgReduction',
 		bottom: 'dmgIncrease',
 	};
-	Object.values(team).forEach(x => x.element = elementToWeakness[bossType]);
+	Object.values(team).forEach(x => x.element = bossType);
 
 	const battleTypeToCount = { defender: 0, striker: 0, ranger: 0, mage: 0, healer: 0 };
 	const battleTypeToChaosGearPreset = { defender: 'CG DEF', striker: 'CG STR', ranger: 'CG RAN', mage: 'CG MAG', healer: 'CG HLR' };
