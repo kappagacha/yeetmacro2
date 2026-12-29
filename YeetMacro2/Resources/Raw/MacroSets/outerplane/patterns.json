@@ -34950,8 +34950,8 @@
             "colorThreshold": {
               "isActive": true,
               "variancePct": 30,
-              "color": "#ff959698",
-              "imageData": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/wAALCAAeABoBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/AP38r8Af+DGP/m6L/uSf/c/X7/UUV/ND/wAG8X7Ufhz/AIIef8FNfjr+wV/wUN8c+H/AGn639k0a78R6vpmorDPrthqHk6bJDcPEi2+m3NpqV5di7uoo4jCttKZYkJD/ANL1FFfnh/wXH/4N+fg1/wAFd9OT4zaD461Dwh8aPDXg99H8Ia1LeF9G1CNLhrmC01K38t3WIPLdKs9tskjN40jpdCKOCvzw8Afs6/8AB7T+y/8A238Lfhb8R/EHi3SIfEFzJD4j1/x94S8Rf2hjbCJ7a48QyyX0VtIkSSJA6w7d7M0McjyA9B/x3Xf5/wCFY1+/1FFFf//Z",
+              "color": "#ffa2a2a4",
+              "imageData": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/wAALCAAeABoBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/AP38r8Af+DGP/m6L/uSf/c/X7/UUV/Oj/wAGxHxb07/glH/wVG+Of/BLD9sqTT/DHivxpqGn6Poeu39zcW1rqGs6XcXS2lpbLcWyF4tRt9Re4tZ5TCJVjgREke7iWv6LqKK+EP8AguP/AMEOPg1/wV6+DSappcun+FfjR4V0908B+PJYSI548tJ/ZWpeWpeWxd2Yq4DSWskjSxBg88Fx+cHhn4N/8Hvf7PmnSfBn4d+PtQ8VaJ4f1C7t9N8S6n4o8FazJqkf2iRxci81tjqEsTli0YutsiRlIykYQRrof8d13+f+FY1+/wBRRRX/2Q==",
               "ignoreBackground": false
             },
             "offsetCalcType": "DockRight",
@@ -37142,7 +37142,7 @@
           "$position": 0,
           "$name": "primartyStat",
           "$path": "inventory.changeGear.filter.primartyStat",
-          "attackPct": {
+          "attack": {
             "$tags": [],
             "$patterns": [
               {
@@ -37180,8 +37180,8 @@
             ],
             "$isMultiPattern": false,
             "$position": 0,
-            "$name": "attackPct",
-            "$path": "inventory.changeGear.filter.primartyStat.attackPct",
+            "$name": "attack",
+            "$path": "inventory.changeGear.filter.primartyStat.attack",
             "selected": {
               "$tags": [],
               "$patterns": [
@@ -37221,10 +37221,10 @@
               "$isMultiPattern": false,
               "$position": 0,
               "$name": "selected",
-              "$path": "inventory.changeGear.filter.primartyStat.attackPct.selected"
+              "$path": "inventory.changeGear.filter.primartyStat.attack.selected"
             }
           },
-          "hpPct": {
+          "health": {
             "$tags": [],
             "$patterns": [
               {
@@ -37262,8 +37262,8 @@
             ],
             "$isMultiPattern": false,
             "$position": 0,
-            "$name": "hpPct",
-            "$path": "inventory.changeGear.filter.primartyStat.hpPct",
+            "$name": "health",
+            "$path": "inventory.changeGear.filter.primartyStat.health",
             "selected": {
               "$tags": [],
               "$patterns": [
@@ -37303,10 +37303,10 @@
               "$isMultiPattern": false,
               "$position": 0,
               "$name": "selected",
-              "$path": "inventory.changeGear.filter.primartyStat.hpPct.selected"
+              "$path": "inventory.changeGear.filter.primartyStat.health.selected"
             }
           },
-          "defPct": {
+          "defense": {
             "$tags": [],
             "$patterns": [
               {
@@ -37344,8 +37344,8 @@
             ],
             "$isMultiPattern": false,
             "$position": 0,
-            "$name": "defPct",
-            "$path": "inventory.changeGear.filter.primartyStat.defPct",
+            "$name": "defense",
+            "$path": "inventory.changeGear.filter.primartyStat.defense",
             "selected": {
               "$tags": [],
               "$patterns": [
@@ -37385,7 +37385,7 @@
               "$isMultiPattern": false,
               "$position": 0,
               "$name": "selected",
-              "$path": "inventory.changeGear.filter.primartyStat.defPct.selected"
+              "$path": "inventory.changeGear.filter.primartyStat.defense.selected"
             }
           }
         }
