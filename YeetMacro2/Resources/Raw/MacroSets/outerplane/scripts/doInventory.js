@@ -19,10 +19,19 @@ function doInventory(type = '') {
 			return unequipSingularityGear();
 		case 'equipSingularityGear':
 			return equipSingularityGear();
+		case 'auto':
+			const pollResult = macroService.PollPattern([patterns.titles.inventory, patterns.battle.owned.filter, patterns.battle.owned.filter.enabled]);
+			if (pollResult.Path === 'titles.inventory') {
+				return unequipSingularityGear();
+			} else if (pollResult.Path === 'battle.owned.filter' || pollResult.Path === 'battle.owned.filter.enabled') {
+				return equipSingularityGear();
+			}
+			throw { message: 'doInventory: Could not infer intended script.'}
 	}
 }
 
 function processSingularityGear() {
+	globalThis.lastFilterGearSets = undefined;
 	const gearTypes = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
 	for (let gearType of gearTypes) {
 		if (!settings.doInventory.processSingularityGear[gearType].Value) continue;
@@ -62,8 +71,9 @@ function processSingularityGear() {
 }
 
 function equipSingularityGear() {
+	globalThis.lastFilterGearSets = undefined;
 	const isCustomTeam = settings.doInventory.singularity.isCustomTeam.IsEnabled;
-	const bossType = settings.doInventory.singularity.bossType.Value;
+	const bossType = settings.doInventory.singularity.bossType.Value === 'auto' ? detectBossType() : settings.doInventory.singularity.bossType.Value;
 	const singularityWeapons = JSON.parse(settings.doInventory.singularity.weapon.Value);
 	const singularityAccessories = JSON.parse(settings.doInventory.singularity.accessory.Value);
 	const singularityHelmet = JSON.parse(settings.doInventory.singularity.helmet.Value);
@@ -111,8 +121,8 @@ function equipSingularityGear() {
 	if (!isCustomTeam) applyTeamConfiguration(team, { skipApplyPreset: true, skipSetChainOrder: true });
 	for (let [location, config] of Object.entries(team)) {
 		if (location === 'damageStat') continue;
-		logger.info(`equipSingularityGear[${location}: start`);
-		const resolvedGear = {};
+		logger.info(`equipSingularityGear[${location}]: start`);
+		let resolvedGear = {};
 
 		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam[location].IsEnabled) {
 			resolvedGear = JSON.parse(settings.doInventory.singularity[`${location}Gear`].Value);
@@ -129,21 +139,21 @@ function equipSingularityGear() {
 		config.battleType = battleType;
 
 		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
-			logger.info(`equipSingularityGear[${location}: apply healer preset`);
+			logger.info(`equipSingularityGear[${location}]: apply healer preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[<(]\\s?HLR\\s?[<(]\\s?...\\s?[<(]\\s?.{3,4}\\s?' } });
-			battleTypeToCount[battleTypes]++;
+			battleTypeToCount[battleType]++;
 			continue;
 		}
 
 		if (battleType === 'defender' && battleTypeToCount[battleType] < 1) {
-			logger.info(`equipSingularityGear[${location}: apply defender preset`);
+			logger.info(`equipSingularityGear[${location}]: apply defender preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[>)]\\s?DEF\\s?[>)]\\s?...\\s?[>)]\\s?DEF\\s?' } });
-			battleTypeToCount[battleTypes]++;
+			battleTypeToCount[battleType]++;
 			continue;
 		}
 
 		if (battleTypeToCount[battleType] < 1) {
-			logger.info(`equipSingularityGear[${location}: apply chaos gear preset`);
+			logger.info(`equipSingularityGear[${location}]: apply chaos gear preset`);
 			const chaosGearPreset = battleTypeToChaosGearPreset[battleType];
 			applyPresetFromLocation(location, { presetOverride: { [location]: chaosGearPreset } });
 			macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
@@ -153,43 +163,78 @@ function equipSingularityGear() {
 		macroService.PollPattern(patterns.inventory.hero.gear, { DoClick: true, PredicatePattern: patterns.inventory.hero.gear.changeGear });
 
 		// weapon
-		logger.info(`equipSingularityGear[${location}: equipping weapon`);
+		logger.info(`equipSingularityGear[${location}]: equipping weapon`);
 		const weaponIdx = findBestWeapon(singularityWeapons, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		resolvedGear.weapon = singularityWeapons[weaponIdx];
 		equipWeapon(resolvedGear.weapon);
-		logger.info(`equipSingularityGear[${location}]: weapon equipped`);
+		logger.info(`equipSingularityGear[${location}]]: weapon equipped`);
 
 		// accessory
-		logger.info(`equipSingularityGear[${location}: equipping accessory`);
+		logger.info(`equipSingularityGear[${location}]: equipping accessory`);
 		const accessoryIdx = findBestAccessory(singularityAccessories, { battleType: config.battleType, focusStat: config.focusStat, element: config.element });
 		const accessory = singularityAccessories[accessoryIdx];
 		resolvedGear.accessory = accessory;
 		equipAccessory(resolvedGear.accessory);
-		logger.info(`equipSingularityGear[${location}: accessory equipped`);
+		logger.info(`equipSingularityGear[${location}]: accessory equipped`);
 
 		// talisman
-		logger.info(`equipSingularityGear[${location}: equipping talisman`);
+		logger.info(`equipSingularityGear[${location}]: equipping talisman`);
 		const talismanStat = locationToTalismanStat[location];
 		equipTalisman(talismanStat);
-		logger.info(`equipSingularityGear[${location}: talisman equipped`);
+		logger.info(`equipSingularityGear[${location}]: talisman equipped`);
 
 		// armor
-		logger.info(`equipSingularityGear[${location}]: equipping armor set`);
+		logger.info(`equipSingularityGear[${location}]]: equipping armor set`);
 		const gearCombo = findOptimalArmorCombination(singularityArmor, config);
 		resolvedGear.armor = gearCombo;
 		equipGearCombo(gearCombo);
-		logger.info(`equipSingularityGear[${location}]: armor set equipped`);
+		logger.info(`equipSingularityGear[${location}]]: armor set equipped`);
 
-		logger.info(`equipSingularityGear[${location}]: removing equipped gear from pool`);
+		logger.info(`equipSingularityGear[${location}]]: removing equipped gear from pool`);
 		removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
 
-		logger.info(`equipSingularityGear[${location}]: saving equipped gear`);
+		logger.info(`equipSingularityGear[${location}]]: saving equipped gear`);
 		settings.doInventory.singularity[`${location}Gear`].Value = JSON.stringify(resolvedGear, null, 2);
 
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
 
 		battleTypeToCount[battleTypes]++;
 	}
+}
+
+function detectBossType() {
+	// TODO: need earth element condition pattern
+	const elements = ['earth', 'water', 'fire', 'light', 'dark'];
+	const elementToBossType = {
+		earth: 'water',
+		water: 'fire',
+		fire: 'earth',
+		light: 'dark',
+		dark: 'light'
+	};
+	const conditionPatterns = elements.map(e => macroService.ClonePattern(patterns.battle.elements[e], { PathSuffix: '_condition', BoundsPattern: patterns.battle.elementBounds.condition }));
+	const conditionElementResult = macroService.FindPattern(conditionPatterns);
+	if (conditionElementResult.IsSuccess) {
+		const conditionElement = conditionElementResult.Path.split(/[._]/).at(-2);
+		return elementToBossType[conditionElement];
+	}
+	const elementToCount = { earth: 0, water: 0, fire: 0, light: 0, dark: 0 };
+	for (const location of ['left', 'top', 'right', 'bottom']) {
+		const locationElementPatterns = elements.map(e => macroService.ClonePattern(patterns.battle.elements[e], { PathSuffix: `_element_${location}`, BoundsPattern: patterns.battle.elementBounds[location] }));
+		const locationElementResult = macroService.PollPattern(locationElementPatterns);
+		const element = locationElementResult.Path.split(/[._]/).at(-3);
+		elementToCount[element]++;
+	}
+	const entries = Object.entries(elementToCount);
+	const maxCount = Math.max(...entries.map(([, count]) => count));
+	const elementsWithMaxCount = entries
+		.filter(([, count]) => count === maxCount)
+		.map(([element]) => element);
+
+	if (elementsWithMaxCount.length > 1) throw { message: "Could not infer boss type because there are 2 of each existing element", elementToCount };
+
+
+	return elementToBossType[elementsWithMaxCount[0]];
 }
 
 function equipWeapon(targetWeapon) {
@@ -233,7 +278,7 @@ function equipGear(targetGear) {
 	});
 	let equippedResult = macroService.FindPattern(equippedPattern);
 
-	let selectedGear = getSingularityStats({ changeGearMode: true, gearType: targetGear.gearType });
+	let selectedGear = equippedResult.IsSuccess ? {} : getSingularityStats({ changeGearMode: true, gearType: targetGear.gearType });
 	let targetPoint = { Y: 0 };
 
 	const matchesTarget = (g) =>
@@ -242,9 +287,9 @@ function equipGear(targetGear) {
 
 	const doEquip = () => {
 		logger.info('equipGear: equipping');
-		const equipResult = macroService.PollPattern([patterns.inventory.changeGear.equip, patterns.inventory.changeGear.change]);
+		const equippedResult = macroService.PollPattern([patterns.inventory.changeGear.equip, patterns.inventory.changeGear.change]);
 
-		if (equipResult.Path === 'inventory.changeGear.equip') {
+		if (equippedResult.Path === 'inventory.changeGear.equip') {
 			macroService.PollPattern(patterns.inventory.changeGear.equip, { DoClick: true, PredicatePattern: patterns.inventory.changeGear.unequip });
 		} else {
 			macroService.PollPattern(patterns.inventory.changeGear.change, { DoClick: true, InversePredicatePattern: patterns.inventory.changeGear.change });
@@ -257,33 +302,42 @@ function equipGear(targetGear) {
 	}
 
 	let searching = true;
-	while (macroService.IsRunning && searching) {
-		const result = macroService.PollPattern(patterns.inventory.changeGear.selected);
-		targetPoint = { X: result.Point.X, Y: result.Point.Y + 175 };
-		const selectedPattern = macroService.ClonePattern(patterns.inventory.changeGear.selected, {
-			OffsetCalcType: 'None',
-			CenterX: targetPoint.X,
-			CenterY: targetPoint.Y + 35,
-			Width: 50,
-			Height: 50,
-			PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y`
-		});
-		logger.info('equipGear: tapping next gear');
-		macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: selectedPattern });
-		let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
-		equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
-			OffsetCalcType: 'None',
-			CenterX: selectedGearResult.Point.X,
-			CenterY: selectedGearResult.Point.Y - 110,
-			Width: 50,
-			Height: 50,
-			PathSuffix: `_${selectedGearResult.Point.X}x${selectedGearResult.Point.Y}y`
-		});
-		equippedResult = macroService.FindPattern(equippedPattern);
-		logger.info('equipGear: evaluating gear');
-		selectedGear = getSingularityStats({ changeGearMode: true, gearType: targetGear.gearType });
-		searching = equippedResult.IsSuccess || !matchesTarget(selectedGear);
-		if (!searching) doEquip();
+	let shouldContinueScroll = true;
+
+	while (macroService.IsRunning && shouldContinueScroll && targetPoint.Y < 800) {
+		while (macroService.IsRunning && searching) {
+			const result = macroService.PollPattern(patterns.inventory.changeGear.selected);
+			targetPoint = { X: result.Point.X, Y: result.Point.Y + 175 };
+			const selectedPattern = macroService.ClonePattern(patterns.inventory.changeGear.selected, {
+				OffsetCalcType: 'None',
+				CenterX: targetPoint.X,
+				CenterY: targetPoint.Y + 35,
+				Width: 50,
+				Height: 50,
+				PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y`
+			});
+			logger.info('equipGear: tapping next gear');
+			macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: selectedPattern });
+			let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+			equippedPattern = macroService.ClonePattern(patterns.inventory.item.equipped, {
+				OffsetCalcType: 'None',
+				CenterX: selectedGearResult.Point.X,
+				CenterY: selectedGearResult.Point.Y - 110,
+				Width: 50,
+				Height: 50,
+				PathSuffix: `_${selectedGearResult.Point.X}x${selectedGearResult.Point.Y}y`
+			});
+			equippedResult = macroService.FindPattern(equippedPattern);
+			logger.info('equipGear: evaluating gear');
+			selectedGear = equippedResult.IsSuccess ? {} : getSingularityStats({ changeGearMode: true, gearType: targetGear.gearType });
+			searching = equippedResult.IsSuccess || !matchesTarget(selectedGear);
+			if (!searching) {
+				doEquip();
+				return;
+			}
+		}
+		targetPoint = { Y: 0 };
+		shouldContinueScroll = gearSwipeDown();
 	}
 
 	if (searching) {
@@ -291,6 +345,25 @@ function equipGear(targetGear) {
 			message: 'Target gear not found.',
 			targetGear
 		}
+	}
+
+	function gearSwipeDown() {
+		let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+		const swipeDownOriginalBounds = patterns.inventory.changeGear.swipeDown?.Pattern?.RawBounds ||
+			patterns.inventory.changeGear.swipeDown.$patterns[0].rawBounds;
+		const swipeDownHeight = swipeDownOriginalBounds.height ?? swipeDownOriginalBounds.Height;
+		const targetY = selectedGearResult.Point.Y - swipeDownHeight;
+		const swipeDownPattern = macroService.ClonePattern(patterns.inventory.changeGear.swipeDown, {
+			Y: targetY,
+			Path: `inventory.gear.swipeDown_y${targetY}`,
+			OffsetCalcType: 'DockRight'
+		});
+		macroService.SwipePattern(swipeDownPattern);
+		sleep(1000);
+
+		const selectedGearMovedResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
+		const diff = Math.abs(selectedGearResult.Point.Y - selectedGearMovedResult.Point.Y);
+		return diff > 5;	// return true if selected gear got moved enough
 	}
 }
 
@@ -349,6 +422,7 @@ function removeGearFromPool(resolvedGear, weapons, accessories, armor) {
 }
 
 function unequipSingularityGear() {
+	globalThis.lastFilterGearSets = undefined;
 	const loopPatterns = [patterns.lobby.level, patterns.titles.inventory];
 
 	while (macroService.IsRunning) {
@@ -439,55 +513,6 @@ function applyFilterGearSets(opts) {
 
 	globalThis.lastFilterGearSets = JSON.stringify(opts);
 }
-
-// for reference with swiping down
-//function processSingularityArmorType(gearType) {
-//	const singularityGearStats = [];
-
-//	let selectedGearResult = macroService.FindPattern(patterns.inventory.changeGear.corner, { Limit: 4 });
-//	const minYPoint = selectedGearResult.Points.reduce((minYPoint, p) => (minYPoint = minYPoint.Y <= p.Y ? minYPoint : p));
-//	macroService.PollPoint(minYPoint, { PredicatePattern: patterns.inventory.changeGear.selected });
-
-//	let targetPoint = { Y: 0 };
-//	let shouldContinueScroll = true;
-
-//	singularityGearStats.push({ ...getSingularityStats(), gearType });
-
-//	while (macroService.IsRunning && shouldContinueScroll) {
-//		while (macroService.IsRunning && targetPoint.Y < 800) {
-//			// go to next gear
-//			selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
-//			targetPoint = { X: selectedGearResult.Point.X, Y: selectedGearResult.Point.Y + 175 };
-//			const targetSelectedPattern = macroService.ClonePattern(patterns.inventory.changeGear.selected, { OffsetCalcType: 'None', CenterX: targetPoint.X, CenterY: targetPoint.Y + 35, Width: 50, Height: 50, PathSuffix: `_${targetPoint.X}x${targetPoint.Y}y` });
-//			// click the next gear
-//			macroService.PollPoint(targetPoint, { DoClick: true, PredicatePattern: targetSelectedPattern });
-//			// gather stats
-//			singularityGearStats.push({ ...getSingularityStats(), gearType });
-//		}
-//		targetPoint = { Y: 0 };
-//		shouldContinueScroll = gearSwipeDown();
-//	}
-
-//	return singularityGearStats;
-//	function gearSwipeDown() {
-//		let selectedGearResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
-//		const swipeDownOriginalBounds = patterns.inventory.changeGear.swipeDown?.Pattern?.RawBounds ||
-//			patterns.inventory.changeGear.swipeDown.$patterns[0].rawBounds;
-//		const swipeDownHeight = swipeDownOriginalBounds.height ?? swipeDownOriginalBounds.Height;
-//		const targetY = selectedGearResult.Point.Y - swipeDownHeight;
-//		const swipeDownPattern = macroService.ClonePattern(patterns.inventory.changeGear.swipeDown, {
-//			Y: targetY,
-//			Path: `inventory.gear.swipeDown_y${targetY}`,
-//			OffsetCalcType: 'DockRight'
-//		});
-//		macroService.SwipePattern(swipeDownPattern);
-//		sleep(1000);
-
-//		const selectedGearMovedResult = macroService.PollPattern(patterns.inventory.changeGear.selected);
-//		const diff = Math.abs(selectedGearResult.Point.Y - selectedGearMovedResult.Point.Y);
-//		return diff > 5;	// return true if selected gear got moved enough
-//	}
-//}
 
 function lockInventory() {
 	const padding = 5;
