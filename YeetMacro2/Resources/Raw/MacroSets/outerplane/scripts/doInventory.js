@@ -842,31 +842,23 @@ function validateAndScoreCombination(combination, opts) {
 		return { isValid: false, totalPoints: 0, message: `Remaining armor set besides preferred armod doesn't match` };
 	}
 
-	// Calculate points with proper ordering:
-	// 1. Focus stat matching
-	// 2. Element matching (only if < 60 points so far)
-	// 3. Armor set bonus
+	let points = 0, pointsFromElement = 0;
 
-	let points = 0;
+	// Element maatching
+	for (let gear of combination) {
+		if (gear.element === preferredElement) {
+			pointsFromElement += 40;
+		} else if (gear.element === 'noElement') {
+			pointsFromElement += 20;
+		}
+		if (pointsFromElement >= 60) break;
+	}
+	points += pointsFromElement;
 
 	// Focus stat matching
-	for (const gear of combination) {
-		if (gear.focusStat !== 'none' && gear.focusStat !== undefined) {
-			if (gear.focusStat === preferredFocusStat) {
-				points += 1;
-			}
-		}
-	}
-
-	// Element matching only contributes if under 60 points
-	if (points < 60) {
-		for (const gear of combination) {
-			if (gear.element === preferredElement) {
-				points += 40;
-				break;
-			} else if (gear.element === 'noElement') {
-				points += 20;
-			}
+	for (let gear of combination) {
+		if (gear.focusStat === preferredFocusStat) {
+			points += 1;
 		}
 	}
 
