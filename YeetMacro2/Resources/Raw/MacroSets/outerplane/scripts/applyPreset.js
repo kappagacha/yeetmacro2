@@ -90,7 +90,7 @@ function applyPresetFromLocation(location, opts = {}) {
 	macroService.PollPattern(patterns.battle.teamFormation.preset, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
 
 	if (currentPreset.toLowerCase() !== 'unused') {
-		for (const i = 0; i < 5; i++) {
+		for (let i = 0; i < 5; i++) {
 			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
 			sleep(1_000);
 		}
