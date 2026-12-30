@@ -1283,6 +1283,7 @@
         "processSingularityGear",
         "unequipSingularityGear",
         "equipSingularityGear",
+        "saveGearSet",
         "auto"
       ],
       "$tags": [],
@@ -1331,6 +1332,135 @@
         "$name": "bossType",
         "$path": "doInventory.singularity.bossType"
       },
+      "savedGear": {
+        "$type": "parent",
+        "$tags": [],
+        "$position": 0,
+        "$name": "savedGear",
+        "$path": "doInventory.singularity.savedGear",
+        "healer": {
+          "$type": "string",
+          "$tags": [],
+          "$defaultValue": "{   \u0022weapon\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022weapon\u0022   },   \u0022accessory\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022accessory\u0022   },   \u0022armor\u0022: {     \u0022points\u0022: 64,     \u0022targetArmorSet\u0022: \u0022speed\u0022,     \u0022targetArmorSet2\u0022: \u0022speed\u0022,     \u0022targetElement\u0022: \u0022earth\u0022,     \u0022targetFocustStat\u0022: \u0022health\u0022,     \u0022helmet\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022helmet\u0022     },     \u0022chestArmor\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022chestArmor\u0022     },     \u0022gloves\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022gloves\u0022     },     \u0022boots\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022boots\u0022     }   } }",
+          "$value": "{   \u0022weapon\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022weapon\u0022   },   \u0022accessory\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022accessory\u0022   },   \u0022armor\u0022: {     \u0022points\u0022: 64,     \u0022targetArmorSet\u0022: \u0022speed\u0022,     \u0022targetArmorSet2\u0022: \u0022speed\u0022,     \u0022targetElement\u0022: \u0022earth\u0022,     \u0022targetFocustStat\u0022: \u0022health\u0022,     \u0022helmet\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022helmet\u0022     },     \u0022chestArmor\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022chestArmor\u0022     },     \u0022gloves\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022gloves\u0022     },     \u0022boots\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022boots\u0022     }   } }",
+          "$position": 0,
+          "$name": "healer",
+          "$path": "doInventory.singularity.savedGear.healer"
+        },
+        "defender": {
+          "$type": "string",
+          "$tags": [],
+          "$defaultValue": null,
+          "$value": null,
+          "$position": 0,
+          "$name": "defender",
+          "$path": "doInventory.singularity.savedGear.defender"
+        },
+        "location": {
+          "$type": "parent",
+          "$tags": [],
+          "$position": 0,
+          "$name": "location",
+          "$path": "doInventory.singularity.savedGear.location",
+          "left": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "{   \u0022weapon\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022weapon\u0022   },   \u0022accessory\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022accessory\u0022   },   \u0022armor\u0022: {     \u0022points\u0022: 64,     \u0022targetArmorSet\u0022: \u0022speed\u0022,     \u0022targetArmorSet2\u0022: \u0022speed\u0022,     \u0022targetElement\u0022: \u0022earth\u0022,     \u0022targetFocustStat\u0022: \u0022health\u0022,     \u0022helmet\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022helmet\u0022     },     \u0022chestArmor\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022chestArmor\u0022     },     \u0022gloves\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022gloves\u0022     },     \u0022boots\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022boots\u0022     }   } }",
+            "$value": "{   \u0022weapon\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022weapon\u0022   },   \u0022accessory\u0022: {     \u0022focusStat\u0022: \u0022health\u0022,     \u0022element\u0022: \u0022noElement\u0022,     \u0022battleType\u0022: \u0022healer\u0022,     \u0022gearType\u0022: \u0022accessory\u0022   },   \u0022armor\u0022: {     \u0022points\u0022: 64,     \u0022targetArmorSet\u0022: \u0022speed\u0022,     \u0022targetArmorSet2\u0022: \u0022speed\u0022,     \u0022targetElement\u0022: \u0022earth\u0022,     \u0022targetFocustStat\u0022: \u0022health\u0022,     \u0022helmet\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022helmet\u0022     },     \u0022chestArmor\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022chestArmor\u0022     },     \u0022gloves\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022gloves\u0022     },     \u0022boots\u0022: {       \u0022focusStat\u0022: \u0022health\u0022,       \u0022element\u0022: \u0022noElement\u0022,       \u0022armorSet\u0022: \u0022speed\u0022,       \u0022gearType\u0022: \u0022boots\u0022     }   } }",
+            "$position": 0,
+            "$name": "left",
+            "$path": "doInventory.singularity.savedGear.location.left"
+          },
+          "top": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 84,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetArmorSet2\u0022: \u0022none\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 84,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetArmorSet2\u0022: \u0022none\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$position": 0,
+            "$name": "top",
+            "$path": "doInventory.singularity.savedGear.location.top"
+          },
+          "right": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 60,\n    \u0022targetArmorSet\u0022: \u0022patience\u0022,\n    \u0022targetArmorSet2\u0022: \u0022patience\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022health\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 60,\n    \u0022targetArmorSet\u0022: \u0022patience\u0022,\n    \u0022targetArmorSet2\u0022: \u0022patience\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022health\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022patience\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$position": 0,
+            "$name": "right",
+            "$path": "doInventory.singularity.savedGear.location.right"
+          },
+          "bottom": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 82,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetArmorSet2\u0022: \u0022none\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 82,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetArmorSet2\u0022: \u0022none\u0022,\n    \u0022targetElement\u0022: \u0022dark\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022defense\u0022,\n      \u0022element\u0022: \u0022dark\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
+            "$position": 0,
+            "$name": "bottom",
+            "$path": "doInventory.singularity.savedGear.location.bottom"
+          }
+        },
+        "pool": {
+          "$type": "parent",
+          "$tags": [],
+          "$position": 0,
+          "$name": "pool",
+          "$path": "doInventory.singularity.savedGear.pool",
+          "weapon": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  }\n]",
+            "$position": 6,
+            "$name": "weapon",
+            "$path": "doInventory.singularity.savedGear.pool.weapon"
+          },
+          "accessory": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  }\n]",
+            "$position": 7,
+            "$name": "accessory",
+            "$path": "doInventory.singularity.savedGear.pool.accessory"
+          },
+          "helmet": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  }\n]",
+            "$position": 8,
+            "$name": "helmet",
+            "$path": "doInventory.singularity.savedGear.pool.helmet"
+          },
+          "chestArmor": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  }\n]",
+            "$position": 9,
+            "$name": "chestArmor",
+            "$path": "doInventory.singularity.savedGear.pool.chestArmor"
+          },
+          "gloves": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  }\n]",
+            "$position": 10,
+            "$name": "gloves",
+            "$path": "doInventory.singularity.savedGear.pool.gloves"
+          },
+          "boots": {
+            "$type": "string",
+            "$tags": [],
+            "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  }\n]",
+            "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022defense\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022speed\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defense\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022patience\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  }\n]",
+            "$position": 11,
+            "$name": "boots",
+            "$path": "doInventory.singularity.savedGear.pool.boots"
+          }
+        }
+      },
       "isCustomTeam": {
         "$type": "enabledParent",
         "$tags": [],
@@ -1355,7 +1485,7 @@
         "left": {
           "$type": "enabledParent",
           "$tags": [],
-          "$isEnabled": true,
+          "$isEnabled": false,
           "$position": 1,
           "$name": "left",
           "$path": "doInventory.singularity.isCustomTeam.left",
@@ -1371,13 +1501,14 @@
           "focusStat": {
             "$type": "option",
             "$options": [
+              "auto",
               "attack",
               "health",
               "defense"
             ],
             "$tags": [],
-            "$defaultValue": "attack",
-            "$value": "attack",
+            "$defaultValue": "auto",
+            "$value": "auto",
             "$position": 0,
             "$name": "focusStat",
             "$path": "doInventory.singularity.isCustomTeam.left.focusStat"
@@ -1385,22 +1516,53 @@
           "armorSet": {
             "$type": "option",
             "$options": [
+              "none",
               "lifesteal",
               "counterattack",
-              "criticalStrike"
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
             ],
             "$tags": [],
-            "$defaultValue": "lifesteal",
-            "$value": "lifesteal",
+            "$defaultValue": "speed",
+            "$value": "speed",
             "$position": 0,
             "$name": "armorSet",
             "$path": "doInventory.singularity.isCustomTeam.left.armorSet"
+          },
+          "armorSet2": {
+            "$type": "option",
+            "$options": [
+              "none",
+              "lifesteal",
+              "counterattack",
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
+            ],
+            "$tags": [],
+            "$defaultValue": "speed",
+            "$value": "speed",
+            "$position": 0,
+            "$name": "armorSet2",
+            "$path": "doInventory.singularity.isCustomTeam.left.armorSet2"
+          },
+          "skipAutoPreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "skipAutoPreset",
+            "$path": "doInventory.singularity.isCustomTeam.left.skipAutoPreset"
           }
         },
         "top": {
           "$type": "enabledParent",
           "$tags": [],
-          "$isEnabled": true,
+          "$isEnabled": false,
           "$position": 2,
           "$name": "top",
           "$path": "doInventory.singularity.isCustomTeam.top",
@@ -1416,13 +1578,14 @@
           "focusStat": {
             "$type": "option",
             "$options": [
+              "auto",
               "attack",
               "health",
               "defense"
             ],
             "$tags": [],
-            "$defaultValue": "attack",
-            "$value": "attack",
+            "$defaultValue": "auto",
+            "$value": "auto",
             "$position": 0,
             "$name": "focusStat",
             "$path": "doInventory.singularity.isCustomTeam.top.focusStat"
@@ -1432,7 +1595,10 @@
             "$options": [
               "lifesteal",
               "counterattack",
-              "criticalStrike"
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
             ],
             "$tags": [],
             "$defaultValue": "lifesteal",
@@ -1440,6 +1606,33 @@
             "$position": 0,
             "$name": "armorSet",
             "$path": "doInventory.singularity.isCustomTeam.top.armorSet"
+          },
+          "armorSet2": {
+            "$type": "option",
+            "$options": [
+              "none",
+              "lifesteal",
+              "counterattack",
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
+            ],
+            "$tags": [],
+            "$defaultValue": "none",
+            "$value": "none",
+            "$position": 0,
+            "$name": "armorSet2",
+            "$path": "doInventory.singularity.isCustomTeam.top.armorSet2"
+          },
+          "skipAutoPreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "skipAutoPreset",
+            "$path": "doInventory.singularity.isCustomTeam.left.skipAutoPreset"
           }
         },
         "right": {
@@ -1461,13 +1654,14 @@
           "focusStat": {
             "$type": "option",
             "$options": [
+              "auto",
               "attack",
               "health",
               "defense"
             ],
             "$tags": [],
-            "$defaultValue": "attack",
-            "$value": "attack",
+            "$defaultValue": "auto",
+            "$value": "auto",
             "$position": 0,
             "$name": "focusStat",
             "$path": "doInventory.singularity.isCustomTeam.right.focusStat"
@@ -1477,14 +1671,44 @@
             "$options": [
               "lifesteal",
               "counterattack",
-              "criticalStrike"
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
             ],
             "$tags": [],
-            "$defaultValue": "lifesteal",
-            "$value": "lifesteal",
+            "$defaultValue": "patience",
+            "$value": "patience",
             "$position": 0,
             "$name": "armorSet",
             "$path": "doInventory.singularity.isCustomTeam.right.armorSet"
+          },
+          "armorSet2": {
+            "$type": "option",
+            "$options": [
+              "none",
+              "lifesteal",
+              "counterattack",
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
+            ],
+            "$tags": [],
+            "$defaultValue": "patience",
+            "$value": "patience",
+            "$position": 0,
+            "$name": "armorSet2",
+            "$path": "doInventory.singularity.isCustomTeam.right.armorSet2"
+          },
+          "skipAutoPreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "skipAutoPreset",
+            "$path": "doInventory.singularity.isCustomTeam.left.skipAutoPreset"
           }
         },
         "bottom": {
@@ -1506,13 +1730,14 @@
           "focusStat": {
             "$type": "option",
             "$options": [
+              "auto",
               "attack",
               "health",
               "defense"
             ],
             "$tags": [],
-            "$defaultValue": "health",
-            "$value": "health",
+            "$defaultValue": "auto",
+            "$value": "auto",
             "$position": 0,
             "$name": "focusStat",
             "$path": "doInventory.singularity.isCustomTeam.bottom.focusStat"
@@ -1522,106 +1747,46 @@
             "$options": [
               "lifesteal",
               "counterattack",
-              "criticalStrike"
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
             ],
             "$tags": [],
-            "$defaultValue": "counterattack",
-            "$value": "counterattack",
+            "$defaultValue": "lifesteal",
+            "$value": "lifesteal",
             "$position": 0,
             "$name": "armorSet",
             "$path": "doInventory.singularity.isCustomTeam.bottom.armorSet"
+          },
+          "armorSet2": {
+            "$type": "option",
+            "$options": [
+              "none",
+              "lifesteal",
+              "counterattack",
+              "criticalStrike",
+              "defense",
+              "patience",
+              "speed"
+            ],
+            "$tags": [],
+            "$defaultValue": "none",
+            "$value": "none",
+            "$position": 0,
+            "$name": "armorSet2",
+            "$path": "doInventory.singularity.isCustomTeam.bottom.armorSet2"
+          },
+          "skipAutoPreset": {
+            "$type": "boolean",
+            "$tags": [],
+            "$defaultValue": false,
+            "$value": false,
+            "$position": 0,
+            "$name": "skipAutoPreset",
+            "$path": "doInventory.singularity.isCustomTeam.left.skipAutoPreset"
           }
         }
-      },
-      "leftGear": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": null,
-        "$value": null,
-        "$position": 2,
-        "$name": "leftGear",
-        "$path": "doInventory.singularity.leftGear"
-      },
-      "topGear": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 84,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetElement\u0022: \u0022fire\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 84,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetElement\u0022: \u0022fire\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$position": 3,
-        "$name": "topGear",
-        "$path": "doInventory.singularity.topGear"
-      },
-      "rightGear": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 82,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetElement\u0022: \u0022light\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022water\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 82,\n    \u0022targetArmorSet\u0022: \u0022lifesteal\u0022,\n    \u0022targetElement\u0022: \u0022light\u0022,\n    \u0022targetFocustStat\u0022: \u0022attack\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022water\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n      \u0022armorSet\u0022: \u0022lifesteal\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022attack\u0022,\n      \u0022element\u0022: \u0022light\u0022,\n      \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$position": 4,
-        "$name": "rightGear",
-        "$path": "doInventory.singularity.rightGear"
-      },
-      "bottomGear": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 83,\n    \u0022targetArmorSet\u0022: \u0022counterattack\u0022,\n    \u0022targetElement\u0022: \u0022fire\u0022,\n    \u0022targetFocustStat\u0022: \u0022health\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022earth\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$value": "{\n  \u0022weapon\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  \u0022accessory\u0022: {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  \u0022armor\u0022: {\n    \u0022points\u0022: 83,\n    \u0022targetArmorSet\u0022: \u0022counterattack\u0022,\n    \u0022targetElement\u0022: \u0022fire\u0022,\n    \u0022targetFocustStat\u0022: \u0022health\u0022,\n    \u0022helmet\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022helmet\u0022\n    },\n    \u0022chestArmor\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022earth\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022chestArmor\u0022\n    },\n    \u0022gloves\u0022: {\n      \u0022focusStat\u0022: \u0022health\u0022,\n      \u0022element\u0022: \u0022noElement\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022gloves\u0022\n    },\n    \u0022boots\u0022: {\n      \u0022focusStat\u0022: \u0022none\u0022,\n      \u0022element\u0022: \u0022fire\u0022,\n      \u0022armorSet\u0022: \u0022counterattack\u0022,\n      \u0022gearType\u0022: \u0022boots\u0022\n    }\n  }\n}",
-        "$position": 5,
-        "$name": "bottomGear",
-        "$path": "doInventory.singularity.bottomGear"
-      },
-      "weapon": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022weapon\u0022\n  }\n]",
-        "$position": 6,
-        "$name": "weapon",
-        "$path": "doInventory.singularity.weapon"
-      },
-      "accessory": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022striker\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022healer\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022defender\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022mage\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022battleType\u0022: \u0022ranger\u0022,\n    \u0022gearType\u0022: \u0022accessory\u0022\n  }\n]",
-        "$position": 7,
-        "$name": "accessory",
-        "$path": "doInventory.singularity.accessory"
-      },
-      "helmet": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022helmet\u0022\n  }\n]",
-        "$position": 8,
-        "$name": "helmet",
-        "$path": "doInventory.singularity.helmet"
-      },
-      "chestArmor": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022chestArmor\u0022\n  }\n]",
-        "$position": 9,
-        "$name": "chestArmor",
-        "$path": "doInventory.singularity.chestArmor"
-      },
-      "gloves": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022water\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022gloves\u0022\n  }\n]",
-        "$position": 10,
-        "$name": "gloves",
-        "$path": "doInventory.singularity.gloves"
-      },
-      "boots": {
-        "$type": "string",
-        "$tags": [],
-        "$defaultValue": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  }\n]",
-        "$value": "[\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022fire\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022counterattack\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022health\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dimensionalSingularity\u0022,\n    \u0022armorSet\u0022: \u0022lifesteal\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022none\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022defence\u0022,\n    \u0022element\u0022: \u0022noElement\u0022,\n    \u0022armorSet\u0022: \u0022penetration\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022light\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022earth\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  },\n  {\n    \u0022focusStat\u0022: \u0022attack\u0022,\n    \u0022element\u0022: \u0022dark\u0022,\n    \u0022armorSet\u0022: \u0022criticalStrike\u0022,\n    \u0022gearType\u0022: \u0022boots\u0022\n  }\n]",
-        "$position": 11,
-        "$name": "boots",
-        "$path": "doInventory.singularity.boots"
       }
     },
     "getSingularityStats": {
@@ -1633,8 +1798,8 @@
       "changeGearMode": {
         "$type": "boolean",
         "$tags": [],
-        "$defaultValue": true,
-        "$value": true,
+        "$defaultValue": false,
+        "$value": false,
         "$position": 0,
         "$name": "changeGearMode",
         "$path": "doInventory.getSingularityStats.changeGearMode"
@@ -1699,6 +1864,40 @@
         "$position": 0,
         "$name": "boots",
         "$path": "doInventory.processSingularityGear.boots"
+      }
+    },
+    "saveGearSet": {
+      "$type": "parent",
+      "$tags": [],
+      "$position": 0,
+      "$name": "saveGearSet",
+      "$path": "doInventory.saveGearSet",
+      "fromLocation": {
+        "$type": "option",
+        "$options": [
+          "left",
+          "top",
+          "right",
+          "bottom"
+        ],
+        "$tags": [],
+        "$defaultValue": "left",
+        "$value": "left",
+        "$position": 0,
+        "$name": "fromLocation",
+        "$path": "doInventory.saveGearSet.fromLocation"
+      },
+      "setType": {
+        "$type": "option",
+        "$options": [
+          "healer"
+        ],
+        "$tags": [],
+        "$defaultValue": "healer",
+        "$value": "healer",
+        "$position": 0,
+        "$name": "setType",
+        "$path": "doInventory.saveGearSet.setType"
       }
     }
   },
@@ -3603,8 +3802,8 @@
         "tower"
       ],
       "$tags": [],
-      "$defaultValue": "tower",
-      "$value": "tower",
+      "$defaultValue": "general",
+      "$value": "general",
       "$position": 0,
       "$name": "type",
       "$path": "selectTeamSpecial.type"

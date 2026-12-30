@@ -90,12 +90,10 @@ function applyPresetFromLocation(location, opts = {}) {
 	macroService.PollPattern(patterns.battle.teamFormation.preset, { DoClick: true, PredicatePattern: patterns.battle.teamFormation.preset.presetList });
 
 	if (currentPreset.toLowerCase() !== 'unused') {
-		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-		sleep(1_000);
-		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-		sleep(1_000);
-		macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
-		sleep(1_000);
+		for (const i; i < 5; i++) {
+			macroService.SwipePattern(patterns.battle.teamFormation.preset.swipeUp);
+			sleep(1_000);
+		}
 	}
 
 	const presetNameList = [];

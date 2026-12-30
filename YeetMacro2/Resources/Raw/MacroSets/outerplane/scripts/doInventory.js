@@ -19,6 +19,8 @@ function doInventory(type = '') {
 			return unequipSingularityGear();
 		case 'equipSingularityGear':
 			return equipSingularityGear();
+		case 'saveGearSet':
+			return saveGearSet(settings.doInventory.saveGearSet.fromLocation.Value, settings.doInventory.saveGearSet.setType.Value);
 		case 'auto':
 			const pollResult = macroService.PollPattern([patterns.titles.inventory, patterns.battle.owned.filter, patterns.battle.owned.filter.enabled]);
 			if (pollResult.Path === 'titles.inventory') {
@@ -28,6 +30,10 @@ function doInventory(type = '') {
 			}
 			throw { message: 'doInventory: Could not infer intended script.'}
 	}
+}
+
+function saveGearSet(fromLocation, setType) {
+	settings.doInventory.singularity.savedGear[setType].Value = settings.doInventory.singularity.savedGear.location[fromLocation].Value;
 }
 
 function processSingularityGear() {
@@ -43,7 +49,7 @@ function processSingularityGear() {
 
 		// apply filter
 		if (['weapon', 'accessory'].includes(gearType)) applyFilterGearSets({ showSingularityGearOnly: true });
-		else applyFilterGearSets({ showSingularityGearOnly: true, sets: ['counterattack', 'lifesteal', 'penetration', 'criticalStrike'] });
+		else applyFilterGearSets({ showSingularityGearOnly: true, sets: ['counterattack', 'lifesteal', 'penetration', 'criticalStrike', 'defense', 'patience', 'speed'] });
 
 		const gearResult = macroService.FindPattern(patterns.inventory.item.corner.singularity, { Limit: 50 });
 		const sortedGearPoints = gearResult.Points.sort((a, b) => {
@@ -64,7 +70,7 @@ function processSingularityGear() {
 		}
 
 		// store stats in a setting for each gearType
-		settings.doInventory.singularity[gearType].Value = JSON.stringify(statsForGearType, null, 2);
+		settings.doInventory.singularity.savedGear.pool[gearType].Value = JSON.stringify(statsForGearType, null, 2);
 
 		logger.info(`Processed ${statsForGearType.length} gear of type ${gearType}`);
 	}
@@ -74,12 +80,12 @@ function equipSingularityGear() {
 	globalThis.lastFilterGearSets = undefined;
 	const isCustomTeam = settings.doInventory.singularity.isCustomTeam.IsEnabled;
 	const bossType = settings.doInventory.singularity.bossType.Value === 'auto' ? detectBossType() : settings.doInventory.singularity.bossType.Value;
-	const singularityWeapons = JSON.parse(settings.doInventory.singularity.weapon.Value);
-	const singularityAccessories = JSON.parse(settings.doInventory.singularity.accessory.Value);
-	const singularityHelmet = JSON.parse(settings.doInventory.singularity.helmet.Value);
-	const singularityChestArmor = JSON.parse(settings.doInventory.singularity.chestArmor.Value);
-	const singularityGloves = JSON.parse(settings.doInventory.singularity.gloves.Value);
-	const singularityBoots = JSON.parse(settings.doInventory.singularity.boots.Value);
+	const singularityWeapons = JSON.parse(settings.doInventory.singularity.savedGear.pool.weapon.Value);
+	const singularityAccessories = JSON.parse(settings.doInventory.singularity.savedGear.pool.accessory.Value);
+	const singularityHelmet = JSON.parse(settings.doInventory.singularity.savedGear.pool.helmet.Value);
+	const singularityChestArmor = JSON.parse(settings.doInventory.singularity.savedGear.pool.chestArmor.Value);
+	const singularityGloves = JSON.parse(settings.doInventory.singularity.savedGear.pool.gloves.Value);
+	const singularityBoots = JSON.parse(settings.doInventory.singularity.savedGear.pool.boots.Value);
 	const singularityArmor = {
 		helmet: singularityHelmet,
 		chestArmor: singularityChestArmor,
@@ -88,18 +94,37 @@ function equipSingularityGear() {
 	};
 	const customTeam = {
 		damageStat: settings.doInventory.singularity.isCustomTeam.damageStat.Value,
-		left: { focusStat: settings.doInventory.singularity.isCustomTeam.left.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.left.armorSet.Value },
-		top: { focusStat: settings.doInventory.singularity.isCustomTeam.top.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.top.armorSet.Value },
-		right: { focusStat: settings.doInventory.singularity.isCustomTeam.right.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.right.armorSet.Value },
-		bottom: { focusStat: settings.doInventory.singularity.isCustomTeam.bottom.focusStat.Value, armorSet: settings.doInventory.singularity.isCustomTeam.bottom.armorSet.Value },
+		left: {
+			focusStat: settings.doInventory.singularity.isCustomTeam.left.focusStat.Value,
+			armorSet: settings.doInventory.singularity.isCustomTeam.left.armorSet.Value,
+			armorSet2: settings.doInventory.singularity.isCustomTeam.left.armorSet2.Value
+		},
+		top: {
+			focusStat: settings.doInventory.singularity.isCustomTeam.top.focusStat.Value,
+			armorSet: settings.doInventory.singularity.isCustomTeam.top.armorSet.Value,
+			armorSet2: settings.doInventory.singularity.isCustomTeam.top.armorSet2.Value
+		},
+		right: {
+			focusStat: settings.doInventory.singularity.isCustomTeam.right.focusStat.Value,
+			armorSet: settings.doInventory.singularity.isCustomTeam.right.armorSet.Value,
+			armorSet2: settings.doInventory.singularity.isCustomTeam.right.armorSet2.Value
+		},
+		bottom: {
+			focusStat: settings.doInventory.singularity.isCustomTeam.bottom.focusStat.Value,
+			armorSet: settings.doInventory.singularity.isCustomTeam.bottom.armorSet.Value,
+			armorSet2: settings.doInventory.singularity.isCustomTeam.bottom.armorSet2.Value
+		},
 	};
 	const waterTeam = {
 		damageStat: 'attack',
-		left: { name: 'primine', focusStat: 'health', armorSet: 'speed' },	// armorSet not supported yet
+		left: { name: 'primine', focusStat: 'health', armorSet: 'speed' },	// need to support just using preset
 		top: { name: 'summerRegina', focusStat: 'attack', armorSet: 'lifesteal' },
-		right: { name: 'aisla', focusStat: 'defense', armorSet: 'defense' },	//armorSet not supported yet
+		right: { name: 'aisla', focusStat: 'defense', armorSet: 'defense' },
 		bottom: { name: 'tamara', focusStat: 'attack', armorSet: 'lifesteal' },
 	};
+
+	// gustav fire team primine, santa sweatheart luna, skadi, liselotte
+
 	const bossTypeToTeam = {
 		//earth: fireTeam,
 		//water: earthTeam,
@@ -109,9 +134,9 @@ function equipSingularityGear() {
 	};
 	const team = isCustomTeam ? customTeam : bossTypeToTeam[bossType];
 	const locationToTalismanStat = {
-		left: team.damageStat,
-		top: 'critDmg',
-		right: 'dmgReduction',
+		left: 'dmgReduction',
+		top: team.damageStat,
+		right: 'critDmg',
 		bottom: 'dmgIncrease',
 	};
 	Object.values(team).forEach(x => x.element = bossType);
@@ -124,30 +149,48 @@ function equipSingularityGear() {
 		logger.info(`equipSingularityGear[${location}]: start`);
 		let resolvedGear = {};
 
-		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam[location].IsEnabled) {
-			resolvedGear = JSON.parse(settings.doInventory.singularity[`${location}Gear`].Value);
-			removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
-			continue;
-		}
-
 		macroService.PollPattern(patterns.battle.teamFormation[location], { DoClick: true, HoldDurationMs: 1_000, PredicatePattern: patterns.battle.teamFormation.preset });
 
-		//const unitTitleAndName = macroService.FindText(patterns.battle.teamFormation.unitTitleAndName);
 		const battleTypes = ['defender', 'striker', 'ranger', 'mage', 'healer'].map(el => patterns.battle.teamFormation.battleTypes2[el]);
 		const battleTypeResult = macroService.PollPattern(battleTypes);
 		const battleType = battleTypeResult.Path?.split('.').pop();
 		config.battleType = battleType;
+		if (config.focusStat === 'auto') {
+			config.focusStat = detectFocusStat(battleType);
+		}
 
-		if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
+		if (isCustomTeam && !settings.doInventory.singularity.isCustomTeam[location].IsEnabled) {
+			if (battleType === 'healer' && battleTypeToCount[battleType] < 1) {
+				resolvedGear = JSON.parse(settings.doInventory.singularity.savedGear.healer.Value);
+				battleTypeToCount[battleType]++;
+			} else if (battleType === 'defender' && battleTypeToCount[battleType] < 1) {
+				resolvedGear = JSON.parse(settings.doInventory.singularity.savedGear.defender.Value);
+				battleTypeToCount[battleType]++;
+			} else {
+				resolvedGear = JSON.parse(settings.doInventory.singularity.savedGear.location[location].Value);
+			}
+
+			removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
+
+			macroService.PollPattern(patterns.battle.teamFormation.preset.topLeft, { DoClick: true, ClickOffset: { X: -60 }, PredicatePattern: patterns.general.back });
+
+			continue;
+		}
+
+		if (battleType === 'healer' && battleTypeToCount[battleType] < 1 && !settings.doInventory.singularity.isCustomTeam[location].skipAutoPreset.Value) {
 			logger.info(`equipSingularityGear[${location}]: apply healer preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[<(]\\s?HLR\\s?[<(]\\s?...\\s?[<(]\\s?.{3,4}\\s?' } });
+			resolvedGear = JSON.parse(settings.doInventory.singularity.savedGear.healer.Value);
+			removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
 			battleTypeToCount[battleType]++;
 			continue;
 		}
 
-		if (battleType === 'defender' && battleTypeToCount[battleType] < 1) {
+		if (battleType === 'defender' && battleTypeToCount[battleType] < 1 && !settings.doInventory.singularity.isCustomTeam[location].skipAutoPreset.Value) {
 			logger.info(`equipSingularityGear[${location}]: apply defender preset`);
 			applyPresetFromLocation(location, { presetOverride: { [location]: '\\s?[>)]\\s?DEF\\s?[>)]\\s?...\\s?[>)]\\s?DEF\\s?' } });
+			resolvedGear = JSON.parse(settings.doInventory.singularity.savedGear.defender.Value);
+			removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
 			battleTypeToCount[battleType]++;
 			continue;
 		}
@@ -194,12 +237,29 @@ function equipSingularityGear() {
 		removeGearFromPool(resolvedGear, singularityWeapons, singularityAccessories, singularityArmor);
 
 		logger.info(`equipSingularityGear[${location}]]: saving equipped gear`);
-		settings.doInventory.singularity[`${location}Gear`].Value = JSON.stringify(resolvedGear, null, 2);
+		settings.doInventory.singularity.savedGear.location[location].Value = JSON.stringify(resolvedGear, null, 2);
 
 		macroService.PollPattern(patterns.general.back, { DoClick: true, PrimaryClickInversePredicatePattern: patterns.titles.teamsSetup, PredicatePattern: patterns.titles.teamsSetup });
 
 		battleTypeToCount[battleTypes]++;
 	}
+}
+
+function detectFocusStat(battleType) {
+	const unitTitleAndName = macroService.FindText(patterns.battle.teamFormation.unitTitleAndName);
+	if (unitTitleAndName.match(/The.*?Memorizer.*?C[ad]\s*?ren/ism) || unitTitleAndName.match(/Blazing.*?Fighter.*?Kano/ism) ||
+		unitTitleAndName.match(/Honorable.*?Knight/ism) || unitTitleAndName.match(/Gnosis.*?Domine.*/ism)) {
+		return 'defense';
+	} else if (unitTitleAndName.match(/Self.*?Del/ism) || unitTitleAndName.match(/Ruin.*?T[uoa]m[uoa]m[ao]/ism) ||
+		unitTitleAndName.match(/Gnosis.*?Vie[lI][lI][aq].*/ism) || unitTitleAndName.match(/.*?Rush.*/ism)) {
+		return 'health';
+	} else if (unitTitleAndName.match(/Self.*?Made.*?Chair/ism) || unitTitleAndName.match(/Back.*?alley.*?Vinci/ism)) {
+		return 'defense';
+	}
+
+	if (battleType === 'defender' || battleType === 'healer') return 'health';
+
+	return 'attack';
 }
 
 function detectBossType() {
@@ -442,7 +502,7 @@ function unequipSingularityGear() {
 					if (['weapon', 'accessory'].includes(gearType)) {
 						applyFilterGearSets({ showSingularityGearOnly: true });
 					} else {
-						applyFilterGearSets({ showSingularityGearOnly: true, sets: ['counterattack', 'lifesteal', 'penetration', 'criticalStrike'] });
+						applyFilterGearSets({ showSingularityGearOnly: true, sets: ['counterattack', 'lifesteal', 'penetration', 'criticalStrike', 'defense', 'patience', 'speed'] });
 					}
 
 					const equippedResult = macroService.FindPattern(patterns.inventory.item.equipped, { Limit: 50 });
@@ -814,6 +874,7 @@ function findOptimalArmorCombination(armor, opts = {}) {
 						bestCombination = {
 							points: result.totalPoints,
 							targetArmorSet: opts.armorSet,
+							targetArmorSet2: opts.armorSet2,
 							targetElement: opts.element,
 							targetFocustStat: opts.focusStat,
 							helmet,
@@ -837,31 +898,35 @@ function findOptimalArmorCombination(armor, opts = {}) {
 function validateAndScoreCombination(combination, opts) {
 	const preferredFocusStat = opts.focusStat;
 	const preferredArmorSet = opts.armorSet;
+	const preferredArmorSet2 = opts.armorSet2;
 	const preferredElement = opts.element;
-	let preferredArmorSetCount = 0;
+	let preferredArmorSetCount = 0, preferredArmorSet2Count = 0;
 	let otherArmorSet = [];
 
 	for (let armor of combination) {
-		if (preferredArmorSetCount < 2 && armor.armorSet == preferredArmorSet) {
-			preferredArmorSetCount++;
-		} else {
+		if (preferredArmorSetCount < 2 && armor.armorSet == preferredArmorSet) preferredArmorSetCount++;
+		else if (preferredArmorSet2Count < 2 && armor.armorSet == preferredArmorSet2) preferredArmorSet2Count++;
+		else {
 			otherArmorSet.push(armor);
 		}
 	}
 
-	// Requirement 1: Get 2 gear items with the preferred armorSet
-	if (preferredArmorSetCount < 2) {
+	if (preferredArmorSet && preferredArmorSet != "none" && preferredArmorSetCount < 2) {
 		return { isValid: false, totalPoints: 0, message: `Not enough preferred armor set: ${preferredArmorSet}` };
 	}
 
-	// Requirement 2: The remaining 2 gear pieces must match each other
-	if (otherArmorSet[0].armorSet != otherArmorSet[1].armorSet) {
-		return { isValid: false, totalPoints: 0, message: `Remaining armor set besides preferred armod doesn't match` };
+	if (preferredArmorSet2 && preferredArmorSet2 != "none" && preferredArmorSet2Count < 2) {
+		return { isValid: false, totalPoints: 0, message: `Not enough preferred armor set2: ${preferredArmorSet2}` };
+	}
+
+	// The remaining 2 gear pieces must match each other
+	if (otherArmorSet.length > 0 && otherArmorSet[0].armorSet != otherArmorSet[1].armorSet) {
+		return { isValid: false, totalPoints: 0, message: `Remaining armor set besides preferred armor doesn't match` };
 	}
 
 	let points = 0, pointsFromElement = 0;
 
-	// Element maatching
+	// Element matching
 	for (let gear of combination) {
 		if (gear.element === preferredElement) {
 			pointsFromElement += 40;
@@ -891,7 +956,7 @@ function getItemStats() {
 	const item = { totalPoints: 0, desiredPoints: 0, desiredStats: [] };
 	const itemGradePatterns = ['legendary', 'epic', 'superior'].map(ig => patterns.inventory.item.stat2.grade[ig]);
 	const itemTypePatterns = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'].map(it => patterns.inventory.item.stat2.type[it]);
-	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defence', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
+	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defense', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 	item.itemGrade = macroService.PollPattern(itemGradePatterns).Path?.split('.').pop();
 	item.itemType = macroService.PollPattern(itemTypePatterns).Path?.split('.').pop();
 
@@ -972,7 +1037,7 @@ function getItemStats() {
 	function validateItem(item) {
 		const validGrades = ['legendary', 'epic', 'superior'];
 		const validTypes = ['weapon', 'accessory', 'helmet', 'chestArmor', 'gloves', 'boots'];
-		const validStats = ['health', 'speed', 'attack', 'defence', 'critChance', 'critDmg',
+		const validStats = ['health', 'speed', 'attack', 'defense', 'critChance', 'critDmg',
 			'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'];
 
 		function createError(message) {
@@ -1023,10 +1088,10 @@ function getItemStats() {
 			'health_flat': 1 / 73,
 			'speed_flat': 1 / 3,
 			'attack_flat': 1 / 40,
-			'defence_flat': 1 / 40,
+			'defense_flat': 1 / 40,
 			'health_pct': 1 / 3,
 			'attack_pct': 1 / 4,
-			'defence_pct': 1 / 4,
+			'defense_pct': 1 / 4,
 			'critChance_pct': 1 / 3,
 			'critDmg_pct': 1 / 4,
 			'dmgIncrease_pct': 1 / 2,
@@ -1043,8 +1108,8 @@ function getItemStats() {
 			desiredStats.push(item.primary1);
 		}
 
-		if (item.itemType === 'accessory' && !['attack', 'defence', 'health'].includes(item.primary1)) {
-			const mainStats = ['attack', 'defence', 'health'];
+		if (item.itemType === 'accessory' && !['attack', 'defense', 'health'].includes(item.primary1)) {
+			const mainStats = ['attack', 'defense', 'health'];
 			let highestMainStat = null;
 			let highestMainStatValue = 0;
 
@@ -1071,8 +1136,8 @@ function getItemStats() {
 					desiredStats.push('attack');
 				}
 			} else if (item.itemEffect === 'defense') {
-				if (!desiredStats.includes('defence')) {
-					desiredStats.push('defence');
+				if (!desiredStats.includes('defense')) {
+					desiredStats.push('defense');
 				}
 			} else if (item.itemEffect === 'life') {
 				if (!desiredStats.includes('health')) {
@@ -1090,8 +1155,8 @@ function getItemStats() {
 					desiredStats.push('attack');
 				}
 			} else if (item.itemEffect === 'patience') {
-				if (!desiredStats.includes('defence')) {
-					desiredStats.push('defence');
+				if (!desiredStats.includes('defense')) {
+					desiredStats.push('defense');
 				}
 			} else if (item.itemEffect === 'resilience') {
 				if (!desiredStats.includes('resilience')) {
@@ -1122,8 +1187,8 @@ function getItemStats() {
 					const isDesired = desiredStats.includes(statName) &&
 						(statName === 'critDmg' || statName === 'speed' || statName === 'critChance' || statName === 'dmgIncrease' ||
 							(isAccessory && statName === item.primary1 && statType === 'pct') ||
-							(isAccessory && ['attack', 'defence', 'health'].includes(statName) && statName !== item.primary1 && statType === 'pct') ||
-							(isArmor && ['attack', 'defence', 'health', 'dmgIncrease', 'dmgReduction', 'resilience', 'effectiveness'].includes(statName) && statType === 'pct'));
+							(isAccessory && ['attack', 'defense', 'health'].includes(statName) && statName !== item.primary1 && statType === 'pct') ||
+							(isArmor && ['attack', 'defense', 'health', 'dmgIncrease', 'dmgReduction', 'resilience', 'effectiveness'].includes(statName) && statType === 'pct'));
 
 					if (isDesired) {
 						desiredPoints += points;
@@ -1158,7 +1223,7 @@ function getItemStats() {
 	}
 
 	function addHighestMainStat(item, desiredStats) {
-		const mainStats = ['attack', 'defence', 'health', 'dmgIncrease'];
+		const mainStats = ['attack', 'defense', 'health', 'dmgIncrease'];
 		let highestMainStat = null;
 		let highestMainStatValue = 0;
 
@@ -1192,7 +1257,7 @@ function getSingularityStats(opts = { changeGearMode: false }) {
 		gearType = macroService.PollPattern(itemTypePatterns).Path?.split(/[._]/).at(-2);
 	}
 
-	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defence', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
+	const itemStatTypePatterns = ['health', 'speed', 'attack', 'defense', 'critChance', 'critDmg', 'dmgIncrease', 'dmgReduction', 'effectiveness', 'resilience', 'penetration', 'critDmgReduction'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 
 	let focusStat, armorSet, battleType;
 
@@ -1212,14 +1277,14 @@ function getSingularityStats(opts = { changeGearMode: false }) {
 		};
 		const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
 		const primary1Stat = macroService.PollPattern(primary1Patterns).Path?.split(/[._]/).at(-2);
-		if (['health', 'attack', 'defence'].includes(primary1Stat)) {
+		if (['health', 'attack', 'defense'].includes(primary1Stat)) {
 			focusStat = primary1Stat;
 		}
 	} else {	// armor
 		//const armorSets = ['attack', 'defense', 'life', 'lifesteal', 'speed', 'criticalHit', 'criticalStrike', 'mitigation',
 		//	'fortification', 'effectiveness', 'resilience', 'counterattack', 'penetration', 'revenge', 'patience',
 		//	'pulverization', 'immunity', 'swiftness', 'weakness', 'augmentation'];
-		const armorSets = ['lifesteal', 'criticalStrike', 'counterattack', 'penetration'];
+		const armorSets = ['lifesteal', 'criticalStrike', 'counterattack', 'penetration', 'defense', 'patience', 'speed'];
 		const armorSetPatterns = armorSets
 			.map(as => {
 				return macroService.ClonePattern(patterns.inventory.item.stat2.sets[as], {
@@ -1243,7 +1308,7 @@ function getSingularityStats(opts = { changeGearMode: false }) {
 	}
 
 	if (!focusStat) {
-		const focusStatTypePatterns = ['health', 'attack', 'defence'].map(ist => patterns.inventory.item.stat2.statType[ist]);
+		const focusStatTypePatterns = ['health', 'attack', 'defense'].map(ist => patterns.inventory.item.stat2.statType[ist]);
 		const focusStatCloneOpts = {
 			PathSuffix: '_focusStat',
 			OffsetCalcType: 'None',
