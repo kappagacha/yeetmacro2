@@ -124,6 +124,8 @@ function equipSingularityGear() {
 	};
 
 	// gustav fire team primine, santa sweatheart luna, skadi, liselotte
+	// light team monad eva, demiurge lambda, anarky, mystic sage ame
+	// monad eva + anarky + damage dealers => good generic combo
 
 	const bossTypeToTeam = {
 		//earth: fireTeam,
@@ -860,12 +862,21 @@ function findBestAccessory(accessoryList, opts = {}) {
 function findOptimalArmorCombination(armor, opts = {}) {
 	let bestCombination = null;
 	let bestPoints = 0;
-
+	
 	// Evaluate all possible combinations and keep track of the best one
 	for (const helmet of armor.helmet) {
+		// by default don't do speed if not healer
+		if (opts.battleType !== 'healer' && opts.armorSet !== 'speed' && opts.armorSet2 !== 'speed' && helmet.armorSet === 'speed') continue;
+
 		for (const chestArmor of armor.chestArmor) {
+			if (opts.battleType !== 'healer' && opts.armorSet !== 'speed' && opts.armorSet2 !== 'speed' && chestArmor.armorSet === 'speed') continue;
+
 			for (const gloves of armor.gloves) {
+				if (opts.battleType !== 'healer' && opts.armorSet !== 'speed' && opts.armorSet2 !== 'speed' && gloves.armorSet === 'speed') continue;
+
 				for (const boots of armor.boots) {
+					if (opts.battleType !== 'healer' && opts.armorSet !== 'speed' && opts.armorSet2 !== 'speed' && boots.armorSet === 'speed') continue;
+
 					const combination = [helmet, chestArmor, gloves, boots];
 
 					const result = validateAndScoreCombination(combination, opts);
@@ -889,6 +900,7 @@ function findOptimalArmorCombination(armor, opts = {}) {
 	}
 
 	if (bestCombination) {
+		//throw bestCombination;
 		return bestCombination;
 	}
 
@@ -1277,7 +1289,7 @@ function getSingularityStats(opts = { changeGearMode: false }) {
 		};
 		const primary1Patterns = itemStatTypePatterns.map(p => macroService.ClonePattern(p, primary1CloneOpts));
 		const primary1Stat = macroService.PollPattern(primary1Patterns).Path?.split(/[._]/).at(-2);
-		if (['health', 'attack', 'defense'].includes(primary1Stat)) {
+		if (['health', 'attack', 'defense', 'critChance'].includes(primary1Stat)) {
 			focusStat = primary1Stat;
 		}
 	} else {	// armor
